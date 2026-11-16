@@ -15,8 +15,9 @@ Pour la résolution des problèmes de **programmation par contraintes (PPC)**, l
 ### Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/lafilledepondy/parallel_machine_scheduling.git
+# Clone the repository (including the report submodule)
+git clone --recurse-submodules https://github.com/lafilledepondy/parallel_machine_scheduling.git
+
 cd parallel_machine_scheduling
 
 # Create virtual environment
