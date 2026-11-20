@@ -33,11 +33,11 @@ pip install -r requirements.txt
 
 ```bash
 python3 main.py
+```
 
 ## Organisation
 
 ```
-
 parallel_machine_scheduling/
 ├── data/
 │ ├── exemple_E.txt instance de démonstration
@@ -47,8 +47,7 @@ parallel_machine_scheduling/
 ├── tests/ tests automatisés
 ├── lancer_tests.py lance les modèles sur les instances
 └── resultats/ résultats générés pendant les expérimentations
-
-````
+```
 
 Lancer les commandes depuis la racine du dépôt. Les modèles et outils partagés sont rangés dans
 `src/`; les scripts individuels doivent donc être lancés avec `PYTHONPATH=src`.
@@ -75,7 +74,7 @@ python -m venv myenv
 source myenv/bin/activate
 # active l'environnement virtuel (Windows)
 myenv\Scripts\activate
-````
+```
 
 Vérifier d'abord la version de Python avec `python --version` : il faut **Python 3.10 ou plus
 récent**. Pour installer les packages, lancer dans le terminal (environnement virtuel activé) :

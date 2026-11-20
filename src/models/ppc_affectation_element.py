@@ -7,6 +7,11 @@ Exemple :
     python ppc_affectation_element.py --instance data/exemple_E.txt
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import argparse
 
 from instance import Instance, read_instance
@@ -34,13 +39,66 @@ def build_model(inst: Instance):
     # TODO
     # Étapes :
     #  1. Créer le modèle vide avec create_empty_model()
+    model = create_empty_model()
+
     #  2. Calculer l'horizon T en appelant la méthode du fichier proprietes.py
+    T = horizon(inst)
+
     #  3. Créer les variables, avec machine[j] (machine m_j de la tâche j), C[j] (date de fin de la tâche j) et
     #     L[k][j] (durée cumulée des tâches de {0, ..., j} affectées à la machine k) ;
+    # ctr (4)
+    m_j = [
+        model.NewIntVar(1, inst.m, f"machine_{j}")
+        for j in range(inst.n)
+    ]
+
+    # ctr (7)
+    C_j = [
+        model.NewIntVar(0, T, f"C_{j}")
+        for j in range(inst.n)
+    ]
+
+    # ctr (8)
+    L_kj = [
+        [
+            model.NewIntVar(0, T, f"L_{k}_{j}")
+            for j in range(inst.n)
+        ]
+        for k in range(inst.m)
+    ]   
+
     #  4. Ajouter les contraintes (contrainte Element : model.add_element) ;
+    for j in range(inst.n):
+        for k in range(inst.m):
+                    # ctr (5): L_k0 = 0 
+            previous = 0 if j == 0 else L_kj[k][j - 1]
+
+            # ctr (2): L_kj = L_k,j-1 + p_j [m_j = k]
+            model.Add(
+                L_kj[k][j] == previous + inst.p[j]
+            ).OnlyEnforceIf(m_j[j] == k + 1)  # not valid CP-SAT syntax
+
+        # ctr (3): Element(..)
+        machine_index = model.NewIntVar(
+            0, inst.m - 1, f"index_{j}"
+        )
+
+        model.Add(machine_index == m_j[j] - 1)
+
+        model.AddElement(
+            machine_index,
+            [L_kj[k][j] for k in range(inst.m)],
+            C_j[j]
+        )  
+
     #  5. Définir l'objectif ;
+    model.Minimize(
+        sum(inst.w[j] * C_j[j] for j in range(inst.n))
+        )
+
     #  6. Retourner le modèle et les variables, par exemple : return model, machine
-    raise NotImplementedError("build_model : à compléter")
+    # raise NotImplementedError("build_model : à compléter")
+    return model, m_j
 
 
 def solve(inst: Instance, time_limit: float, threads: int, verbose: bool) -> tuple[Solution | None, ModelStats]:
@@ -58,16 +116,40 @@ def solve(inst: Instance, time_limit: float, threads: int, verbose: bool) -> tup
     """
     # TODO
     #  1. Appeler build_model pour construire le modèle et les variables
+    model, machine = build_model(inst)
+
     #  2. Résoudre le modèle en appelant solve_model(model, time_limit, threads, verbose) ; récupérer le
     #     solveur, le statut, l'objectif et la borne
+    solver, status, objective, bound = solve_model(model, time_limit, threads, verbose)
+
     #  3. Créer les statistiques (cf. les exemples dans les autres fichiers de code)
+    stats = ModelStats(
+        model_name=ModelName.PPC_AFFECTATION_ELEMENT,
+        solver_name=SolverName.CP_SAT,
+        status=status,
+        objective=objective,
+        bound=bound,
+        time=solver.WallTime(),
+        size=model.Size()
+    )
+
     #  4. Calculer la solution
     #       - Récupérer les valeurs des variables machine[j] avec solver.value(...) ;
     #       - Construire les séquences : sequences[k] = tâches affectées à la machine k, dans l'ordre
     #         des indices (ordre WSPT) ;
     #       - Construire la solution
+    if status == "OPTIMAL" or status == "FEASIBLE":
+        machine_values = [solver.Value(machine[j]) for j in range(inst.n)]
+        sequences = [[] for _ in range(inst.m)]
+        for j in range(inst.n):
+            sequences[machine_values[j] - 1].append(j)
+        solution = Solution(sequences, objective)
+    else:
+        solution = None
+
     #  5. Retourner la solution et les statistiques, par exemple : return solution, stats
-    raise NotImplementedError("solve : à compléter")
+    # raise NotImplementedError("solve : à compléter")
+    return solution, stats
 
 
 # ---------------------------------------------------------------------------------------------
