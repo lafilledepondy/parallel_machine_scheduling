@@ -1,0 +1,42 @@
+{
+  "instance": {
+    "nom": "exemple_E",
+    "fichier": "data/exemple_E.txt",
+    "n": 5,
+    "m": 2
+  },
+  "modele": "ppc_affectation_element",
+  "solveur": "cpsat",
+  "parametres": {
+    "temps_limite": 300,
+    "threads": 1
+  },
+  "date": "2026-11-21T15:03:22",
+  "statistiques": {
+    "statut": "OPTIMAL",
+    "objectif": 111,
+    "borne": 111,
+    "gap": 0.0,
+    "temps_resolution": 0.006,
+    "variables": 30,
+    "contraintes": 45
+  },
+  "solution": {
+    "sequences": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "objectif": 111
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

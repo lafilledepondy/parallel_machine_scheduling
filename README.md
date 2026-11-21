@@ -35,6 +35,14 @@ pip install -r requirements.txt
 python3 main.py
 ```
 
+NOTE: run the models like:
+
+```bash
+python3 src/models/ppc_affectation_element.py     --instance data/instances/instance1_20_3_0.txt     --time-limit 300     --threads 4     --verbose
+```
+
+# TOTO
+
 ## Organisation
 
 ```
