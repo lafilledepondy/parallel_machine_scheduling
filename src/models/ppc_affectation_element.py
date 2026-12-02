@@ -47,7 +47,7 @@ def build_model(inst: Instance):
     #  3. Créer les variables, avec machine[j] (machine m_j de la tâche j), C[j] (date de fin de la tâche j) et
     #     L[k][j] (durée cumulée des tâches de {0, ..., j} affectées à la machine k) ;
     m_j = [
-        model.NewIntVar(0, inst.m - 1, f"machine_{j}")
+        model.NewIntVar(0, inst.m - 1, f"m_{j}")
         for j in range(inst.n)
     ]
 
@@ -56,31 +56,57 @@ def build_model(inst: Instance):
         for j in range(inst.n)
     ]
 
+    # L[k][j+1] : cumulative duration on machine k
+    # L[k][0] = 0 is the initial condition
     L_kj = [
-        [
+        [0] + [
             model.NewIntVar(0, T, f"L_{k}_{j}")
+            for j in range(inst.n)
+        ]
+        for k in range(inst.m)
+    ]    
+
+    #  4. Ajouter les contraintes (contrainte Element : model.add_element) ;
+    # Boolean assignment indicators:
+    # x[k][j] = 1 iff task j is assigned to machine k
+    p_kj = [
+        [
+            model.NewBoolVar(f"p_{k}_{j}")
             for j in range(inst.n)
         ]
         for k in range(inst.m)
     ]
 
-    #  4. Ajouter les contraintes (contrainte Element : model.add_element) ;
+    for k in range(inst.m):
+        for j in range(inst.n):
+            # Link p_kj[k][j] to machine[j] == k
+            model.Add(
+                m_j[j] == k
+            ).OnlyEnforceIf(p_kj[k][j])
+
+            model.Add(
+                m_j[j] != k
+            ).OnlyEnforceIf(p_kj[k][j].Not())
+
+            # L[k][j+1]
+            model.Add(
+                L_kj[k][j + 1] == L_kj[k][j] + inst.p[j] * p_kj[k][j]
+            )
+
+    # Constraint Element
     for j in range(inst.n):
-        for k in range(inst.m):
-            b = model.NewBoolVar(f"is_on_mach_{k}_{j}")
-            model.Add(m_j[j] == k).OnlyEnforceIf(b)
-            model.Add(m_j[j] != k).OnlyEnforceIf(b.Not())
-
-            prev = 0 if j == 0 else L_kj[k][j - 1]
-            model.Add(L_kj[k][j] == prev + inst.p[j]).OnlyEnforceIf(b)
-            model.Add(L_kj[k][j] == prev).OnlyEnforceIf(b.Not())
-
-        # Contrainte Element : C_j = L[m_j][j]
-        model.AddElement(m_j[j], [L_kj[k][j] for k in range(inst.m)], C_j[j])
+        model.AddElement(
+            m_j[j],
+            [L_kj[k][j + 1] for k in range(inst.m)],
+            C_j[j]
+        )
 
     # 5. Définir objectif : min sum_j w_j C_j
     model.Minimize(
-        sum(inst.w[j] * C_j[j] for j in range(inst.n))
+        sum(
+            inst.w[j] * C_j[j]
+            for j in range(inst.n)
+        )
     )
 
     #  6. Retourner le modèle et les variables, par exemple : return model, machine
@@ -112,16 +138,17 @@ def solve(inst: Instance, time_limit: float, threads: int, verbose: bool) -> tup
     )
 
     #  3. Créer les statistiques (cf. les exemples dans les autres fichiers de code)
+    proto = model.Proto()
     stats = ModelStats(
         model=ModelName.PPC_AFFECTATION_ELEMENT,
         solver=SolverName.CPSAT,
-        instance=inst.name,
+        instance=getattr(inst, "name", str(inst)),
         status=status,
         objective=objective,
         bound=bound,
         solve_time=solve_time,
-        num_variables=len(model.Proto().variables),
-        num_constraints=len(model.Proto().constraints),
+        num_variables=len(proto.variables),
+        num_constraints=len(proto.constraints),
     )
 
     #  4. Calculer la solution
@@ -129,26 +156,26 @@ def solve(inst: Instance, time_limit: float, threads: int, verbose: bool) -> tup
         #       - Construire les séquences : sequences[k] = tâches affectées à la machine k, dans l'ordre
         #         des indices (ordre WSPT) ;
         #       - Construire la solution
-    if status in (Status.OPTIMAL, Status.FEASIBLE) and objective is not None:
-        machine_values = [
-            solver.Value(machine[j])
-            for j in range(inst.n)
-        ]
+    solution = None
 
-        # Les tâches sont déjà dans l'ordre WSPT.
+    if status in (Status.OPTIMAL, Status.FEASIBLE):
+        if objective is None:
+            raise RuntimeError("Le solveur a trouvé une solution sans valeur objective.")
+
+        assigned_machines = [solver.Value(machine[j]) for j in range(inst.n)]
+
         sequences = [[] for _ in range(inst.m)]
-        for j in range(inst.n):
-            k = machine_values[j] - 1
-            k = machine_values[j]
+        for j, k in enumerate(assigned_machines):
             sequences[k].append(j)
 
-        solution = Solution(sequences, objective)
-    else:
-        solution = None
+        solution = Solution(
+            sequences=sequences,
+            objective=objective
+        )
 
-    #  5. Retourner la solution et les statistiques, par exemple : return solution, stats
-    # raise NotImplementedError("solve : à compléter")
-    return solution, stats
+        #  5. Retourner la solution et les statistiques, par exemple : return solution, stats
+        # raise NotImplementedError("solve : à compléter")
+        return solution, stats
 
 
 # ---------------------------------------------------------------------------------------------
