@@ -8,16 +8,16 @@
   "modele": "ppc_affectation_element",
   "solveur": "cpsat",
   "parametres": {
-    "temps_limite": 180.0,
-    "threads": 4
+    "temps_limite": 300,
+    "threads": 1
   },
-  "date": "2026-12-02T10:45:24",
+  "date": "2026-12-02T12:31:49",
   "statistiques": {
     "statut": "OPTIMAL",
     "objectif": 111,
     "borne": 111,
     "gap": 0.0,
-    "temps_resolution": 0.01,
+    "temps_resolution": 0.009,
     "variables": 30,
     "contraintes": 35
   },

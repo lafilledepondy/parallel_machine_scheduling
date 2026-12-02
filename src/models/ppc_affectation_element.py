@@ -45,6 +45,7 @@ def build_model(inst: Instance):
 
     #  2. Calculer l'horizon T en appelant la méthode du fichier proprietes.py
     T = horizon(inst)
+    print(T)
 
     #  3. Créer les variables, avec machine[j] (machine m_j de la tâche j), C[j] (date de fin de la tâche j) et
     #     L[k][j] (durée cumulée des tâches de {0, ..., j} affectées à la machine k) ;

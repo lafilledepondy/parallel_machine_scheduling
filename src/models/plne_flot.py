@@ -67,12 +67,35 @@ def build_graph(inst: Instance, reduced: bool) -> ArcFlowGraph:
     # raise NotImplementedError("build_graph : à compléter")
 
     T = horizon(inst)
-    print(T)
-    # nodes = build_arc_flow_graph(T=10, durations=[4, 3, 5])
-    # task_arcs = 
-    # end_arcs = 
 
-    # return 
+    reachable = [False] * (T + 1)
+    reachable[0] = True
+
+    task_arcs = []
+
+    for j in range(len(inst.p)):
+        new_reachable = reachable.copy()
+        for q in range(T + 1):
+            if reachable[q] and q + inst.p[j] <= T:
+                r = q + inst.p[j]
+                task_arcs.append((q, r, j))
+                new_reachable[r] = True
+
+        reachable = new_reachable
+
+    nodes = []
+
+    for q in range(T + 1):
+        if reachable[q]:
+            nodes.append(q)
+
+    end_arcs = []
+
+    for q in nodes:
+        if q < T:
+            end_arcs.append(q)
+
+    return ArcFlowGraph(T, nodes, task_arcs, end_arcs)
 
 
 def build_model(inst: Instance, improved: bool, verbose: bool):
@@ -96,7 +119,82 @@ def build_model(inst: Instance, improved: bool, verbose: bool):
     #  4. Définir l'objectif ;
     #  5. Ajouter les contraintes
     #  6. Retourner le modèle, le graphe et les variables, par exemple : return model, graph, x, z
-    raise NotImplementedError("build_model : à compléter")
+    # raise NotImplementedError("build_model : à compléter")
+
+    graph = build_graph(inst, improved)
+
+    model = create_empty_model(verbose)
+
+    # Binary variables for task arcs
+    x = {}
+
+    for (q, r, j) in graph.task_arcs:
+        x[(q, r, j)] = model.addVar(
+            vtype="B",
+            name=f"x_{q}_{r}_{j}"
+        )
+    z = {}
+
+    for q in graph.end_arcs:
+        z[q] = model.addVar(
+            lb=0,
+            vtype="C",
+            name=f"z_{q}"
+        )
+
+
+    objective = 0
+
+    for (q, r, j) in graph.task_arcs:
+        objective += inst.w[j] * r * x[(q, r, j)]
+
+    model.setObjective(objective, sense=1) #!!! Gurobi uses 1 for minimization and -1 for maximization
+
+    # (9a:ctr1) 
+    for j in range(len(inst.p)):
+        task_sum = 0
+        for (q, r, task) in graph.task_arcs:
+            if task == j:
+                task_sum += x[(q, r, task)]
+        model.addConstr(task_sum == 1)
+
+    # (9a:ctr2) Flow conservation at intermediate nodes
+    for q in graph.nodes:
+        if q != 0 and q != graph.T:
+            outgoing = 0
+            incoming = 0
+            # Outgoing task arcs
+            for (i, r, j) in graph.task_arcs:
+                if i == q:
+                    outgoing += x[(i, r, j)]
+            # Outgoing end arc
+            if q in z:
+                outgoing += z[q]
+            # Incoming task arcs
+            for (i, r, j) in graph.task_arcs:
+                if r == q:
+                    incoming += x[(i, r, j)]
+            model.addConstr(outgoing == incoming)
+
+    # (9a:ctr3)
+    source_flow = 0
+    for (q, r, j) in graph.task_arcs:
+        if q == 0:
+            source_flow += x[(q, r, j)]
+    if 0 in z:
+        source_flow += z[0]
+    model.addConstr(source_flow == inst.m)
+
+    # (9a:ctr4)
+    sink_flow = 0
+    for q in graph.end_arcs:
+        sink_flow += z[q]
+    model.addConstr(sink_flow == inst.m)
+
+    # (9a:ctr5) & (9a:ctr6): Already enforced
+
+    return model, graph, x, z
+
 
 
 def solve(inst: Instance, time_limit: float, threads: int, verbose: bool,
@@ -124,7 +222,46 @@ def solve(inst: Instance, time_limit: float, threads: int, verbose: bool,
     #       - Décomposer le flot en séquences de tâches en utilisant la fonction decompose_flow; sequences = decompose_flow(inst, graph, x_values, z_values)
     #       - Construire la solution
     #  5. Retourner la solution et les statistiques, par exemple : return solution, stats
-    raise NotImplementedError("solve : à compléter")
+    # raise NotImplementedError("solve : à compléter")
+
+    model, graph, x, z = build_model(inst, improved, verbose)
+
+    status, objective, bound, solve_time = solve_model(
+        model, time_limit, threads
+    )
+
+    if improved:
+        model_name = ModelName.FLOT_IMPROVED
+    else:
+        model_name = ModelName.FLOT
+
+    stats = ModelStats(
+        model=model_name,
+        solver=SolverName.GUROBI,
+        instance=inst.name,
+        status=status,
+        objective=objective,
+        bound=bound,
+        solve_time=solve_time,
+        num_variables=model.NumVars,
+        num_constraints=model.NumConstrs
+    )
+
+    if objective is None:
+        return None, stats
+
+    x_values = {}
+    for arc in x:
+        x_values[arc] = x[arc].X
+
+    z_values = {}
+    for arc in z:
+        z_values[arc] = z[arc].X
+
+    sequences = decompose_flow(inst, graph, x_values, z_values)
+    solution = Solution(sequences, objective)
+
+    return solution, stats
 
 
 # ---------------------------------------------------------------------------------------------
@@ -142,13 +279,11 @@ def main():
     parser.add_argument("--output", default="resultats", help="dossier des résultats (défaut : resultats)")
     args = parser.parse_args()
 
-    # inst = read_instance(args.instance)
-    # solution, stats = solve(inst, args.time_limit, args.threads, args.verbose, args.improved)
-    # print(format_result(inst, solution, stats))
-    # path = save_result(inst, args.instance, solution, stats, args.time_limit, args.threads, args.output)
-    # print(f"Résultat enregistré dans {path}")
-
-    build_graph()
+    inst = read_instance(args.instance)
+    solution, stats = solve(inst, args.time_limit, args.threads, args.verbose, args.improved)
+    print(format_result(inst, solution, stats))
+    path = save_result(inst, args.instance, solution, stats, args.time_limit, args.threads, args.output)
+    print(f"Résultat enregistré dans {path}")
 
 
 if __name__ == "__main__":
