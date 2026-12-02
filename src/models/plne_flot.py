@@ -5,12 +5,18 @@
 Exemple :
     python plne_flot.py --instance data/exemple_E.txt
 """
+# --- ADDED bcse of the structure of the folders
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# ---
 
 import argparse
 
 # Solveur au choix : décommenter l'une des deux lignes
 # from highs_utils import create_empty_model, solve_model
-# from gurobi_utils import create_empty_model, solve_model
+from gurobi_utils import create_empty_model, solve_model
 from graphe_flot import ArcFlowGraph, decompose_flow, remove_dead_ends
 from instance import Instance, read_instance
 from model_stats import ModelName, ModelStats, SolverName, format_result
@@ -58,7 +64,15 @@ def build_graph(inst: Instance, reduced: bool) -> ArcFlowGraph:
     #  5. Si reduced est True : supprimer les sommets et les arcs devenus inutiles avec la fonction
     #     remove_dead_ends de graphe_flot.py : nodes, task_arcs, end_arcs = remove_dead_ends(T, nodes, task_arcs, end_arcs)
     #  6. Construire le graphe et le retourner, i.e. return ArcFlowGraph(T, nodes, task_arcs, end_arcs)
-    raise NotImplementedError("build_graph : à compléter")
+    # raise NotImplementedError("build_graph : à compléter")
+
+    T = horizon(inst)
+    print(T)
+    # nodes = build_arc_flow_graph(T=10, durations=[4, 3, 5])
+    # task_arcs = 
+    # end_arcs = 
+
+    # return 
 
 
 def build_model(inst: Instance, improved: bool, verbose: bool):
@@ -128,11 +142,13 @@ def main():
     parser.add_argument("--output", default="resultats", help="dossier des résultats (défaut : resultats)")
     args = parser.parse_args()
 
-    inst = read_instance(args.instance)
-    solution, stats = solve(inst, args.time_limit, args.threads, args.verbose, args.improved)
-    print(format_result(inst, solution, stats))
-    path = save_result(inst, args.instance, solution, stats, args.time_limit, args.threads, args.output)
-    print(f"Résultat enregistré dans {path}")
+    # inst = read_instance(args.instance)
+    # solution, stats = solve(inst, args.time_limit, args.threads, args.verbose, args.improved)
+    # print(format_result(inst, solution, stats))
+    # path = save_result(inst, args.instance, solution, stats, args.time_limit, args.threads, args.output)
+    # print(f"Résultat enregistré dans {path}")
+
+    build_graph()
 
 
 if __name__ == "__main__":

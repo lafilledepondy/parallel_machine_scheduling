@@ -7,10 +7,12 @@ Exemple :
     python ppc_affectation_element.py --instance data/exemple_E.txt
 """
 
+# --- ADDED bcse of the structure of the folders
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# ---
 
 import argparse
 
@@ -67,8 +69,7 @@ def build_model(inst: Instance):
     ]    
 
     #  4. Ajouter les contraintes (contrainte Element : model.add_element) ;
-    # Boolean assignment indicators:
-    # x[k][j] = 1 iff task j is assigned to machine k
+    # p[k][j] = 1 iff task j is assigned to machine k
     p_kj = [
         [
             model.NewBoolVar(f"p_{k}_{j}")
@@ -188,7 +189,7 @@ def main():
     parser.add_argument("--time-limit", type=float, default=300, help="temps limite en secondes (défaut : 300)")
     parser.add_argument("--threads", type=int, default=1, help="nombre de threads (défaut : 1)")
     parser.add_argument("--verbose", action=argparse.BooleanOptionalAction, default=True,
-                        help="affiche le journal du solveur (défault : oui ; --no-verbose pour ne pas l'afficher)")
+                        help="affiche le journal du solveur (défaut : oui ; --no-verbose pour ne pas l'afficher)")
     parser.add_argument("--output", default="resultats", help="dossier des résultats (défaut : resultats)")
     args = parser.parse_args()
 
