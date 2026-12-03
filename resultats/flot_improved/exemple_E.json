@@ -1,0 +1,42 @@
+{
+  "instance": {
+    "nom": "exemple_E",
+    "fichier": "data/exemple_E.txt",
+    "n": 5,
+    "m": 2
+  },
+  "modele": "flot_improved",
+  "solveur": "gurobi",
+  "parametres": {
+    "temps_limite": 300,
+    "threads": 1
+  },
+  "date": "2026-12-03T10:52:48",
+  "statistiques": {
+    "statut": "OPTIMAL",
+    "objectif": 111,
+    "borne": 111,
+    "gap": 0.0,
+    "temps_resolution": 0.001,
+    "variables": 25,
+    "contraintes": 15
+  },
+  "solution": {
+    "sequences": [
+      [
+        3,
+        5
+      ],
+      [
+        1,
+        2,
+        4
+      ]
+    ],
+    "objectif": 111
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

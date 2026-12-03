@@ -1,0 +1,78 @@
+Set parameter Username
+Set parameter LicenseID to value 2776799
+Academic license - for non-commercial use only - expires 2027-02-09
+Set parameter TimeLimit to value 300
+Set parameter Threads to value 2
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Ubuntu 24.04.5 LTS")
+
+CPU model: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 4 physical cores, 8 logical processors, using up to 2 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0
+Threads  2
+
+Optimize a model with 1886 rows, 116084 columns and 346419 nonzeros
+Model fingerprint: 0x66e71e46
+Variable types: 1785 continuous, 114299 integer (114299 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [2e+01, 2e+04]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 3e+00]
+Found heuristic solution: objective 309351.00000
+Presolve removed 31 rows and 31 columns
+Presolve time: 0.38s
+Presolved: 1855 rows, 116053 columns, 346356 nonzeros
+Variable types: 0 continuous, 116053 integer (114300 binary)
+Deterministic concurrent LP optimizer: primal and dual simplex
+Showing primal log only...
+
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+   37528    8.2882662e+03   3.157245e+04   0.000000e+00      5s
+   54200    3.0346415e+05   6.734337e+04   0.000000e+00     10s
+   67919    3.0375748e+05   3.840053e+03   0.000000e+00     15s
+   76198    3.0381700e+05   4.771974e+03   0.000000e+00     20s
+   83148    3.0384100e+05   5.866942e+02   0.000000e+00     25s
+   88700    3.0385167e+05   3.524841e+02   0.000000e+00     30s
+   89817    3.0385200e+05   0.000000e+00   0.000000e+00     31s
+Concurrent spin time: 0.00s
+
+Solved with primal simplex
+
+Root relaxation: objective 3.038520e+05, 89817 iterations, 31.04 seconds (63.88 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 303852.000    0  191 309351.000 303852.000  1.78%     -   31s
+H    0     0                    309091.00000 303852.000  1.69%     -   35s
+H    0     0                    309072.00000 303852.000  1.69%     -   36s
+H    0     0                    307624.00000 303852.000  1.23%     -   37s
+H    0     0                    304568.00000 303852.000  0.24%     -   40s
+H    0     0                    304555.00000 303852.000  0.23%     -   40s
+H    0     0                    304507.00000 303852.000  0.22%     -   40s
+H    0     0                    304500.00000 303852.000  0.21%     -   40s
+     0     0 303852.000    0  248 304500.000 303852.000  0.21%     -   41s
+*    0     0               0    303852.00000 303852.000  0.00%     -   47s
+
+Explored 1 nodes (178859 simplex iterations) in 47.80 seconds (101.42 work units)
+Thread count was 2 (of 8 available processors)
+
+Solution count 9: 303852 304500 304507 ... 309351
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 3.038520000000e+05, best bound 3.038520000000e+05, gap 0.0000%
+[flot, gurobi] instance1_100_3_0 : statut=OPTIMAL  objectif=303852  borne=303852  gap=0.00%  résolution=47.82s
+    variables=116084, contraintes=1886
+    machine 1 : 5[0,13] 6[13,27] 9[27,48] 11[48,64] 15[64,83] 17[83,104] 21[104,142] 23[142,158] 27[158,190] 29[190,243] 32[243,255] 34[255,298] 38[298,319] 40[319,384] 42[384,429] 46[429,484] 48[484,544] 53[544,631] 54[631,690] 59[690,744] 60[744,777] 62[777,855] 67[855,952] 70[952,1028] 73[1028,1110] 75[1110,1194] 78[1194,1237] 80[1237,1304] 84[1304,1342] 87[1342,1428] 90[1428,1484] 94[1484,1582] 97[1582,1648] 98[1648,1728]
+    machine 2 : 2[0,12] 3[12,22] 8[22,40] 12[40,63] 14[63,76] 18[76,97] 16[97,112] 22[112,147] 26[147,191] 31[191,215] 30[215,263] 35[263,313] 39[313,363] 43[363,438] 45[438,493] 50[493,557] 52[557,614] 55[614,683] 58[683,780] 63[780,836] 65[836,884] 69[884,969] 71[969,1046] 74[1046,1142] 77[1142,1242] 82[1242,1328] 85[1328,1386] 89[1386,1441] 91[1441,1534] 92[1534,1578] 96[1578,1643] 100[1643,1733]
+    machine 3 : 1[0,11] 4[11,21] 7[21,35] 10[35,56] 13[56,71] 19[71,101] 20[101,133] 24[133,158] 25[158,177] 28[177,212] 33[212,273] 36[273,331] 37[331,352] 41[352,419] 44[419,465] 47[465,498] 49[498,525] 51[525,600] 56[600,669] 57[669,699] 61[699,787] 64[787,843] 66[843,927] 68[927,1012] 72[1012,1107] 76[1107,1163] 79[1163,1251] 81[1251,1285] 83[1285,1320] 86[1320,1401] 88[1401,1483] 93[1483,1578] 95[1578,1638] 99[1638,1724]
+    valeur de la solution : 303852
+    vérification : OK
+Résultat enregistré dans resultats/flot/instance1_100_3_0.json

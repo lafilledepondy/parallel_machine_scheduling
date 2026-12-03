@@ -41,14 +41,18 @@ def build_model(inst: Instance):
     # TODO
     # Étapes :
     #  1. Créer le modèle vide avec create_empty_model()
+    #  2. Calculer l'horizon T en appelant la méthode du fichier proprietes.py
+    #  3. Créer les variables, avec machine[j] (machine m_j de la tâche j), C[j] (date de fin de la tâche j) et
+    #     L[k][j] (durée cumulée des tâches de {0, ..., j} affectées à la machine k) ;
+    #  4. Ajouter les contraintes (contrainte Element : model.add_element) ;
+    #  5. Définir objectif : min sum_j w_j C_j
+    #  6. Retourner le modèle et les variables, par exemple : return model, machine
+        
     model = create_empty_model()
 
-    #  2. Calculer l'horizon T en appelant la méthode du fichier proprietes.py
     T = horizon(inst)
     print(T)
 
-    #  3. Créer les variables, avec machine[j] (machine m_j de la tâche j), C[j] (date de fin de la tâche j) et
-    #     L[k][j] (durée cumulée des tâches de {0, ..., j} affectées à la machine k) ;
     m_j = [
         model.NewIntVar(0, inst.m - 1, f"m_{j}")
         for j in range(inst.n)
@@ -61,6 +65,7 @@ def build_model(inst: Instance):
 
     # L[k][j+1] : cumulative duration on machine k
     # L[k][0] = 0 is the initial condition
+    # (10b:ctr4)
     L_kj = [
         [0] + [
             model.NewIntVar(0, T, f"L_{k}_{j}")
@@ -69,7 +74,6 @@ def build_model(inst: Instance):
         for k in range(inst.m)
     ]    
 
-    #  4. Ajouter les contraintes (contrainte Element : model.add_element) ;
     # p[k][j] = 1 iff task j is assigned to machine k
     p_kj = [
         [
@@ -79,6 +83,7 @@ def build_model(inst: Instance):
         for k in range(inst.m)
     ]
 
+    # (10b:ctr1)
     for k in range(inst.m):
         for j in range(inst.n):
             # Link p_kj[k][j] to machine[j] == k
@@ -95,7 +100,7 @@ def build_model(inst: Instance):
                 L_kj[k][j + 1] == L_kj[k][j] + inst.p[j] * p_kj[k][j]
             )
 
-    # Constraint Element
+    # (10b:ctr2)
     for j in range(inst.n):
         model.AddElement(
             m_j[j],
@@ -103,7 +108,8 @@ def build_model(inst: Instance):
             C_j[j]
         )
 
-    # 5. Définir objectif : min sum_j w_j C_j
+    # (10b:ctr3) & (10b:ctr5) & (10b:ctr6): Already enforced
+
     model.Minimize(
         sum(
             inst.w[j] * C_j[j]
@@ -111,7 +117,6 @@ def build_model(inst: Instance):
         )
     )
 
-    #  6. Retourner le modèle et les variables, par exemple : return model, machine
     # raise NotImplementedError("build_model : à compléter")
     return model, m_j
 

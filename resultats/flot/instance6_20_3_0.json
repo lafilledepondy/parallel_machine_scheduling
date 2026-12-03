@@ -1,0 +1,59 @@
+{
+  "instance": {
+    "nom": "instance6_20_3_0",
+    "fichier": "data/instances/instance6_20_3_0.txt",
+    "n": 20,
+    "m": 3
+  },
+  "modele": "flot",
+  "solveur": "gurobi",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 2
+  },
+  "date": "2026-12-03T10:32:36",
+  "statistiques": {
+    "statut": "OPTIMAL",
+    "objectif": 264472,
+    "borne": 264472,
+    "gap": 0.0,
+    "temps_resolution": 0.631,
+    "variables": 4422,
+    "contraintes": 434
+  },
+  "solution": {
+    "sequences": [
+      [
+        16,
+        19,
+        18,
+        7,
+        10,
+        6
+      ],
+      [
+        2,
+        20,
+        13,
+        5,
+        11,
+        3
+      ],
+      [
+        9,
+        8,
+        12,
+        4,
+        17,
+        1,
+        15,
+        14
+      ]
+    ],
+    "objectif": 264472
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

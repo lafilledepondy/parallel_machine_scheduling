@@ -21,10 +21,10 @@ from pathlib import Path
 # Modèles à lancer : commenter (#) les lignes des modèles à ne pas lancer
 MODELS = [
     # ["plne_disjonctif_highs.py"],
-    ["plne_disjonctif_gurobi.py"],
+    # ["plne_disjonctif_gurobi.py"],
     ["plne_flot.py"],
-    ["plne_flot.py", "--improved"],
-    ["ppc_intervalles.py"],
+    # ["plne_flot.py", "--improved"],
+    # ["ppc_intervalles.py"],
     ["ppc_affectation_element.py"],
 ]
 

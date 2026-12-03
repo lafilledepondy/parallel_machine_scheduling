@@ -158,7 +158,7 @@ def build_model(inst: Instance, improved: bool, verbose: bool):
                 task_sum += x[(q, r, task)]
         model.addConstr(task_sum == 1)
 
-    # (9a:ctr2) Flow conservation at intermediate nodes
+    # (9a:ctr2)
     for q in graph.nodes:
         if q != 0 and q != graph.T:
             outgoing = 0

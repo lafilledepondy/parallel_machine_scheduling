@@ -1,0 +1,54 @@
+Set parameter Username
+Set parameter LicenseID to value 2776799
+Academic license - for non-commercial use only - expires 2027-02-09
+Set parameter TimeLimit to value 300
+Set parameter Threads to value 2
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Ubuntu 24.04.5 LTS")
+
+CPU model: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 4 physical cores, 8 logical processors, using up to 2 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0
+Threads  2
+
+Optimize a model with 277 rows, 2494 columns and 7215 nonzeros
+Model fingerprint: 0xb120a939
+Variable types: 256 continuous, 2238 integer (2238 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [4e+01, 3e+03]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 5e+00]
+Found heuristic solution: objective 9336.0000000
+Presolve removed 52 rows and 52 columns
+Presolve time: 0.03s
+Presolved: 225 rows, 2442 columns, 7114 nonzeros
+Variable types: 0 continuous, 2442 integer (2255 binary)
+
+Root relaxation: objective 7.887000e+03, 1269 iterations, 0.04 seconds (0.04 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+*    0     0               0    7887.0000000 7887.00000  0.00%     -    0s
+
+Explored 1 nodes (1269 simplex iterations) in 0.08 seconds (0.08 work units)
+Thread count was 2 (of 8 available processors)
+
+Solution count 2: 7887 9336 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 7.887000000000e+03, best bound 7.887000000000e+03, gap 0.0000%
+[flot, gurobi] instance1_20_5_0 : statut=OPTIMAL  objectif=7887  borne=7887  gap=0.00%  résolution=0.08s
+    variables=2494, contraintes=277
+    machine 1 : 6[0,23] 10[23,97] 15[97,158] 18[158,206]
+    machine 2 : 4[0,10] 5[10,44] 12[44,117] 17[117,198]
+    machine 3 : 3[0,12] 7[12,39] 11[39,117] 16[117,190]
+    machine 4 : 2[0,13] 8[13,47] 13[47,146] 19[146,197]
+    machine 5 : 1[0,11] 9[11,72] 14[72,165] 20[165,247]
+    valeur de la solution : 7887
+    vérification : OK
+Résultat enregistré dans resultats/flot/instance1_20_5_0.json
