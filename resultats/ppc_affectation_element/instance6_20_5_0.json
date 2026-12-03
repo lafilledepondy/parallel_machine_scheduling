@@ -9,15 +9,15 @@
   "solveur": "cpsat",
   "parametres": {
     "temps_limite": 300.0,
-    "threads": 2
+    "threads": 4
   },
-  "date": "2026-12-03T10:42:37",
+  "date": "2026-12-03T15:28:28",
   "statistiques": {
     "statut": "FEASIBLE",
     "objectif": 128057,
-    "borne": 7138,
-    "gap": 94.4259197076302,
-    "temps_resolution": 300.005,
+    "borne": 76487,
+    "gap": 40.27112926275018,
+    "temps_resolution": 300.012,
     "variables": 240,
     "contraintes": 320
   },

@@ -1,0 +1,93 @@
+{
+  "instance": {
+    "nom": "instance1_50_5_0",
+    "fichier": "data/instances/instance1_50_5_0.txt",
+    "n": 50,
+    "m": 5
+  },
+  "modele": "flot",
+  "solveur": "gurobi",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 4
+  },
+  "date": "2026-12-03T14:57:13",
+  "statistiques": {
+    "statut": "OPTIMAL",
+    "objectif": 47549,
+    "borne": 47549,
+    "gap": 0.0,
+    "temps_resolution": 2.765,
+    "variables": 20708,
+    "contraintes": 650
+  },
+  "solution": {
+    "sequences": [
+      [
+        26,
+        28,
+        12,
+        45,
+        4,
+        23,
+        35,
+        38
+      ],
+      [
+        37,
+        30,
+        5,
+        31,
+        11,
+        16,
+        20,
+        21,
+        50,
+        2
+      ],
+      [
+        15,
+        24,
+        27,
+        32,
+        25,
+        43,
+        42,
+        3,
+        39,
+        8,
+        34
+      ],
+      [
+        6,
+        41,
+        18,
+        40,
+        47,
+        10,
+        36,
+        9,
+        13
+      ],
+      [
+        22,
+        7,
+        33,
+        1,
+        49,
+        44,
+        14,
+        17,
+        29,
+        19,
+        46,
+        48
+      ]
+    ],
+    "objectif": 47549
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

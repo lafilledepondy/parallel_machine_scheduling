@@ -9,26 +9,20 @@
   "solveur": "cpsat",
   "parametres": {
     "temps_limite": 300.0,
-    "threads": 2
+    "threads": 4
   },
-  "date": "2026-12-03T10:32:35",
+  "date": "2026-12-03T14:52:01",
   "statistiques": {
     "statut": "FEASIBLE",
     "objectif": 7887,
-    "borne": 668,
-    "gap": 91.53036642576392,
-    "temps_resolution": 300.021,
+    "borne": 5680,
+    "gap": 27.98275643463928,
+    "temps_resolution": 300.007,
     "variables": 240,
     "contraintes": 320
   },
   "solution": {
     "sequences": [
-      [
-        13,
-        3,
-        1,
-        19
-      ],
       [
         2,
         17,
@@ -36,10 +30,16 @@
         4
       ],
       [
+        13,
+        3,
+        1,
+        11
+      ],
+      [
         5,
         18,
         10,
-        11
+        19
       ],
       [
         15,
