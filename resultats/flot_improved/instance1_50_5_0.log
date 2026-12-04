@@ -1,16 +1,16 @@
 Set parameter TokenServer to value "lic-flex"
 Set parameter TimeLimit to value 300
-Set parameter Threads to value 4
+Set parameter Threads to value 8
 Set parameter MIPGap to value 0
 Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
 
 CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
-Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+Thread count: 32 physical cores, 32 logical processors, using up to 8 threads
 
 Non-default parameters:
 TimeLimit  300
 MIPGap  0
-Threads  4
+Threads  8
 
 Optimize a model with 650 rows, 20708 columns and 61493 nonzeros
 Model fingerprint: 0x05c55083
@@ -39,13 +39,13 @@ H    0     0                    47549.000000 47549.0000  0.00%     -    2s
      0     0 47549.0000    0   20 47549.0000 47549.0000  0.00%     -    2s
 
 Explored 1 nodes (65796 simplex iterations) in 2.74 seconds (10.23 work units)
-Thread count was 4 (of 32 available processors)
+Thread count was 8 (of 32 available processors)
 
 Solution count 4: 47549 47551 49356 49563 
 
 Optimal solution found (tolerance 0.00e+00)
 Best objective 4.754900000000e+04, best bound 4.754900000000e+04, gap 0.0000%
-[flot_improved, gurobi] instance1_50_5_0 : statut=OPTIMAL  objectif=47549  borne=47549  gap=0.00%  résolution=2.75s
+[flot_improved, gurobi] instance1_50_5_0 : statut=OPTIMAL  objectif=47549  borne=47549  gap=0.00%  résolution=2.74s
     variables=20708, contraintes=650
     machine 1 : 6[0,33] 13[33,88] 18[88,160] 28[160,254] 33[254,347] 42[347,437] 45[437,469] 50[469,569]
     machine 2 : 4[0,14] 9[14,57] 11[57,67] 16[67,99] 20[99,137] 26[137,215] 30[215,275] 37[275,366] 40[366,427] 46[427,511]

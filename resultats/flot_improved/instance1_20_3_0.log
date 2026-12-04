@@ -1,16 +1,16 @@
 Set parameter TokenServer to value "lic-flex"
 Set parameter TimeLimit to value 300
-Set parameter Threads to value 4
+Set parameter Threads to value 8
 Set parameter MIPGap to value 0
 Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
 
 CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
-Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+Thread count: 32 physical cores, 32 logical processors, using up to 8 threads
 
 Non-default parameters:
 TimeLimit  300
 MIPGap  0
-Threads  4
+Threads  8
 
 Optimize a model with 413 rows, 4014 columns and 11640 nonzeros
 Model fingerprint: 0x4969a523
@@ -34,7 +34,7 @@ Root relaxation: objective 1.184900e+04, 3283 iterations, 0.05 seconds (0.18 wor
 *    0     0               0    11849.000000 11849.0000  0.00%     -    0s
 
 Explored 1 nodes (3283 simplex iterations) in 0.07 seconds (0.25 work units)
-Thread count was 4 (of 32 available processors)
+Thread count was 8 (of 32 available processors)
 
 Solution count 2: 11849 13003 
 

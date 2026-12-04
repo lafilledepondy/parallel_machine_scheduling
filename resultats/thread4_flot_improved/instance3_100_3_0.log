@@ -1,0 +1,70 @@
+Set parameter TokenServer to value "lic-flex"
+Set parameter TimeLimit to value 300
+Set parameter Threads to value 4
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
+
+CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
+Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0
+Threads  4
+
+Optimize a model with 612 rows, 39058 columns and 116602 nonzeros
+Model fingerprint: 0x50c5b425
+Variable types: 511 continuous, 38547 integer (38547 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [1e+02, 1e+04]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 3e+00]
+Found heuristic solution: objective 341047.00000
+Presolve removed 11 rows and 11 columns
+Presolve time: 0.07s
+Presolved: 601 rows, 39047 columns, 116579 nonzeros
+Variable types: 0 continuous, 39047 integer (38545 binary)
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+   92440    3.2978412e+05   2.186349e+04   0.000000e+00      5s
+  141004    3.3385800e+05   0.000000e+00   0.000000e+00     10s
+
+Root relaxation: objective 3.338580e+05, 141004 iterations, 9.71 seconds (41.32 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 333858.000    0   40 341047.000 333858.000  2.11%     -    9s
+H    0     0                    338918.00000 333858.000  1.49%     -   10s
+H    0     0                    338533.00000 333858.000  1.38%     -   10s
+H    0     0                    337981.00000 333858.000  1.22%     -   10s
+H    0     0                    337892.00000 333858.000  1.19%     -   10s
+H    0     0                    337787.00000 333858.000  1.16%     -   10s
+H    0     0                    337702.00000 333858.000  1.14%     -   10s
+H    0     0                    337512.00000 333858.000  1.08%     -   10s
+H    0     0                    334876.00000 333858.000  0.30%     -   10s
+H    0     0                    334789.00000 333858.000  0.28%     -   10s
+H    0     0                    333858.00000 333858.000  0.00%     -   10s
+
+Cutting planes:
+  Zero half: 14
+  RLT: 1
+
+Explored 1 nodes (146398 simplex iterations) in 10.66 seconds (44.43 work units)
+Thread count was 4 (of 32 available processors)
+
+Solution count 10: 333858 334789 334876 ... 338918
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 3.338580000000e+05, best bound 3.338580000000e+05, gap 0.0000%
+[flot_improved, gurobi] instance3_100_3_0 : statut=OPTIMAL  objectif=333858  borne=333858  gap=0.00%  résolution=10.66s
+    variables=39058, contraintes=612
+    machine 1 : 3[0,10] 5[10,21] 6[21,34] 11[34,44] 13[44,57] 16[57,72] 19[72,82] 23[82,95] 25[95,111] 27[111,122] 31[122,134] 35[134,151] 36[151,169] 39[169,179] 42[179,192] 47[192,202] 48[202,219] 52[219,237] 54[237,257] 58[257,273] 62[273,286] 64[286,306] 67[306,325] 71[325,345] 73[345,357] 76[357,369] 79[369,388] 81[388,404] 85[404,421] 87[421,437] 91[437,455] 94[455,471] 96[471,489] 100[489,508]
+    machine 2 : 2[0,10] 4[10,22] 8[22,34] 10[34,48] 14[48,59] 17[59,71] 20[71,81] 22[81,93] 26[93,109] 30[109,126] 32[126,139] 33[139,154] 38[154,172] 40[172,182] 44[182,200] 49[200,212] 46[212,223] 50[223,239] 56[239,256] 59[256,271] 61[271,285] 63[285,298] 66[298,317] 69[317,333] 72[333,352] 74[352,364] 77[364,384] 82[384,404] 84[404,419] 88[419,435] 89[435,451] 93[451,468] 97[468,488] 99[488,507]
+    machine 3 : 1[0,11] 7[11,24] 9[24,38] 12[38,51] 15[51,65] 18[65,78] 21[78,93] 24[93,109] 28[109,120] 29[120,137] 34[137,153] 37[153,171] 41[171,182] 43[182,199] 51[199,218] 45[218,233] 53[233,246] 55[246,263] 57[263,279] 60[279,293] 65[293,313] 68[313,330] 70[330,350] 75[350,362] 78[362,377] 80[377,395] 83[395,414] 86[414,434] 90[434,452] 92[452,469] 95[469,487] 98[487,506]
+    valeur de la solution : 333858
+    vérification : OK
+Résultat enregistré dans resultats/flot_improved/instance3_100_3_0.json

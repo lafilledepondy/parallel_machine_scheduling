@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "/home/gaya/Documents/ROAD/S9/GOPP/parallel_machine_scheduling/src/models/ppc_intervalles.py", line 90, in <module>
-    main()
-  File "/home/gaya/Documents/ROAD/S9/GOPP/parallel_machine_scheduling/src/models/ppc_intervalles.py", line 83, in main
-    solution, stats = solve(inst, args.time_limit, args.threads, args.verbose)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/gaya/Documents/ROAD/S9/GOPP/parallel_machine_scheduling/src/models/ppc_intervalles.py", line 65, in solve
-    raise NotImplementedError("solve : à compléter")
-NotImplementedError: solve : à compléter

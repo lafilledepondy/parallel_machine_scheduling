@@ -9,15 +9,15 @@
   "solveur": "gurobi",
   "parametres": {
     "temps_limite": 300.0,
-    "threads": 4
+    "threads": 8
   },
-  "date": "2026-12-03T14:52:09",
+  "date": "2026-12-04T14:17:53",
   "statistiques": {
     "statut": "OPTIMAL",
     "objectif": 90335,
     "borne": 90335,
     "gap": 0.0,
-    "temps_resolution": 6.753,
+    "temps_resolution": 6.728,
     "variables": 26156,
     "contraintes": 919
   },

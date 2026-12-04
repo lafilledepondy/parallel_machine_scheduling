@@ -1,16 +1,16 @@
 Set parameter TokenServer to value "lic-flex"
 Set parameter TimeLimit to value 300
-Set parameter Threads to value 4
+Set parameter Threads to value 8
 Set parameter MIPGap to value 0
 Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
 
 CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
-Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+Thread count: 32 physical cores, 32 logical processors, using up to 8 threads
 
 Non-default parameters:
 TimeLimit  300
 MIPGap  0
-Threads  4
+Threads  8
 
 Optimize a model with 401 rows, 24448 columns and 72970 nonzeros
 Model fingerprint: 0x402d6a22
@@ -26,7 +26,7 @@ Presolve time: 0.05s
 Presolved: 390 rows, 24437 columns, 72947 nonzeros
 Variable types: 0 continuous, 24437 integer (24146 binary)
 
-Root relaxation: objective 2.018480e+05, 57646 iterations, 3.21 seconds (13.30 work units)
+Root relaxation: objective 2.018480e+05, 57646 iterations, 3.20 seconds (13.30 work units)
 
     Nodes    |    Current Node    |     Objective Bounds      |     Work
  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
@@ -37,13 +37,13 @@ H    0     0                    201848.00000 201848.000  0.00%     -    3s
      0     0 201848.000    0   43 201848.000 201848.000  0.00%     -    3s
 
 Explored 1 nodes (61007 simplex iterations) in 3.37 seconds (13.68 work units)
-Thread count was 4 (of 32 available processors)
+Thread count was 8 (of 32 available processors)
 
 Solution count 3: 201848 201871 206285 
 
 Optimal solution found (tolerance 0.00e+00)
 Best objective 2.018480000000e+05, best bound 2.018480000000e+05, gap 0.0000%
-[flot, gurobi] instance3_100_5_0 : statut=OPTIMAL  objectif=201848  borne=201848  gap=0.00%  résolution=3.38s
+[flot, gurobi] instance3_100_5_0 : statut=OPTIMAL  objectif=201848  borne=201848  gap=0.00%  résolution=3.37s
     variables=24448, contraintes=401
     machine 1 : 5[0,10] 9[10,23] 14[23,34] 15[34,45] 22[45,55] 26[55,66] 29[66,77] 38[77,93] 42[93,108] 46[108,118] 50[118,130] 55[130,149] 61[149,168] 66[168,187] 70[187,199] 75[199,216] 82[216,234] 86[234,251] 90[251,271] 95[271,290]
     machine 2 : 4[0,12] 10[12,25] 17[25,39] 20[39,52] 19[52,65] 33[65,81] 36[81,91] 40[91,105] 47[105,115] 49[115,127] 54[127,145] 56[145,162] 64[162,176] 72[176,196] 78[196,212] 79[212,225] 85[225,243] 91[243,259] 96[259,278] 98[278,295]

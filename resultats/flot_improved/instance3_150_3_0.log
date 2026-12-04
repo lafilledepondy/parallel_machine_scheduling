@@ -1,16 +1,16 @@
 Set parameter TokenServer to value "lic-flex"
 Set parameter TimeLimit to value 300
-Set parameter Threads to value 4
+Set parameter Threads to value 8
 Set parameter MIPGap to value 0
 Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
 
 CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
-Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+Thread count: 32 physical cores, 32 logical processors, using up to 8 threads
 
 Non-default parameters:
 TimeLimit  300
 MIPGap  0
-Threads  4
+Threads  8
 
 Optimize a model with 929 rows, 87901 columns and 262838 nonzeros
 Model fingerprint: 0x4c656777
@@ -29,38 +29,38 @@ Variable types: 0 continuous, 87890 integer (87121 binary)
 Root simplex log...
 
 Iteration    Objective       Primal Inf.    Dual Inf.      Time
-   51407    5.5296162e+05   1.797057e+04   0.000000e+00      5s
-  107994    6.4678551e+05   9.654888e+03   0.000000e+00     10s
-  157048    6.8295254e+05   1.287455e+04   0.000000e+00     15s
-  204237    7.0888272e+05   2.233238e+04   0.000000e+00     20s
-  252877    7.2276469e+05   1.331530e+04   0.000000e+00     25s
-  296333    7.3079036e+05   3.666690e+03   0.000000e+00     30s
-  330900    7.3426804e+05   1.124157e+04   0.000000e+00     35s
-  356728    7.3530905e+05   4.544405e+03   0.000000e+00     40s
-  376932    7.3561750e+05   6.889782e+02   0.000000e+00     45s
+   51385    5.5284350e+05   2.425282e+04   0.000000e+00      5s
+  108182    6.4682379e+05   9.448247e+03   0.000000e+00     10s
+  157575    6.8295619e+05   1.196024e+04   0.000000e+00     15s
+  204459    7.0889388e+05   7.517566e+03   0.000000e+00     20s
+  253237    7.2276692e+05   6.940790e+03   0.000000e+00     25s
+  296656    7.3079411e+05   2.300759e+03   0.000000e+00     30s
+  331159    7.3432031e+05   4.227327e+03   0.000000e+00     35s
+  356976    7.3533104e+05   2.621651e+03   0.000000e+00     40s
+  377352    7.3562100e+05   1.681279e+04   0.000000e+00     45s
   386768    7.3564200e+05   0.000000e+00   0.000000e+00     48s
 
-Root relaxation: objective 7.356420e+05, 386768 iterations, 47.62 seconds (221.01 work units)
+Root relaxation: objective 7.356420e+05, 386768 iterations, 47.52 seconds (221.01 work units)
 
     Nodes    |    Current Node    |     Objective Bounds      |     Work
  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
 
      0     0 735642.000    0   54 745625.000 735642.000  1.34%     -   47s
-H    0     0                    735675.00000 735642.000  0.00%     -   48s
+H    0     0                    735675.00000 735642.000  0.00%     -   47s
      0     0 735642.000    0  127 735675.000 735642.000  0.00%     -   48s
      0     0 735642.000    0   12 735675.000 735642.000  0.00%     -   52s
 H    0     0                    735647.00000 735642.000  0.00%     -   52s
 H    0     0                    735642.00000 735642.000  0.00%     -   52s
      0     0 735642.000    0   12 735642.000 735642.000  0.00%     -   52s
 
-Explored 1 nodes (477517 simplex iterations) in 52.91 seconds (237.43 work units)
-Thread count was 4 (of 32 available processors)
+Explored 1 nodes (477517 simplex iterations) in 52.80 seconds (237.43 work units)
+Thread count was 8 (of 32 available processors)
 
 Solution count 4: 735642 735647 735675 745625 
 
 Optimal solution found (tolerance 0.00e+00)
 Best objective 7.356420000000e+05, best bound 7.356420000000e+05, gap 0.0000%
-[flot_improved, gurobi] instance3_150_3_0 : statut=OPTIMAL  objectif=735642  borne=735642  gap=0.00%  résolution=52.92s
+[flot_improved, gurobi] instance3_150_3_0 : statut=OPTIMAL  objectif=735642  borne=735642  gap=0.00%  résolution=52.81s
     variables=87901, contraintes=929
     machine 1 : 3[0,11] 6[11,22] 9[22,34] 14[34,45] 16[45,58] 19[58,71] 21[71,82] 23[82,92] 28[92,105] 31[105,115] 32[115,125] 36[125,137] 37[137,150] 39[150,164] 44[164,180] 47[180,193] 51[193,209] 53[209,226] 56[226,238] 61[238,252] 63[252,271] 69[271,287] 71[287,297] 73[297,307] 70[307,325] 76[325,345] 81[345,363] 82[363,380] 86[380,393] 89[393,411] 93[411,425] 91[425,439] 96[439,459] 99[459,476] 106[476,496] 105[496,516] 108[516,535] 112[535,548] 114[548,565] 119[565,585] 122[585,603] 126[603,623] 129[623,643] 132[643,662] 136[662,682] 137[682,699] 141[699,719] 144[719,737] 147[737,756] 148[756,775]
     machine 2 : 2[0,10] 7[10,21] 8[21,33] 11[33,43] 13[43,54] 17[54,64] 20[64,75] 22[75,87] 25[87,98] 26[98,111] 30[111,121] 34[121,132] 38[132,145] 41[145,159] 42[159,174] 46[174,187] 49[187,201] 52[201,218] 55[218,228] 59[228,241] 60[241,255] 64[255,274] 65[274,287] 66[287,306] 68[306,324] 78[324,344] 79[344,364] 84[364,380] 85[380,394] 88[394,412] 97[412,432] 94[432,452] 100[452,469] 101[469,485] 107[485,505] 104[505,525] 111[525,543] 113[543,556] 118[556,576] 120[576,595] 123[595,609] 125[609,626] 127[626,646] 131[646,665] 134[665,680] 138[680,699] 140[699,719] 143[719,736] 145[736,754] 149[754,774]

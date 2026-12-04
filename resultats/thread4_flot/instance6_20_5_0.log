@@ -1,0 +1,52 @@
+Set parameter TokenServer to value "lic-flex"
+Set parameter TimeLimit to value 300
+Set parameter Threads to value 4
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
+
+CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
+Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0
+Threads  4
+
+Optimize a model with 261 rows, 2178 columns and 6282 nonzeros
+Model fingerprint: 0x1eab4a4f
+Variable types: 240 continuous, 1938 integer (1938 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [2e+02, 3e+04]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 5e+00]
+Found heuristic solution: objective 132353.00000
+Presolve removed 28 rows and 28 columns
+Presolve time: 0.01s
+Presolved: 233 rows, 2150 columns, 6230 nonzeros
+Variable types: 0 continuous, 2150 integer (1944 binary)
+
+Root relaxation: objective 1.280570e+05, 2057 iterations, 0.02 seconds (0.06 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+*    0     0               0    128057.00000 128057.000  0.00%     -    0s
+
+Explored 1 nodes (2057 simplex iterations) in 0.03 seconds (0.09 work units)
+Thread count was 4 (of 32 available processors)
+
+Solution count 2: 128057 132353 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 1.280570000000e+05, best bound 1.280570000000e+05, gap 0.0000%
+[flot, gurobi] instance6_20_5_0 : statut=OPTIMAL  objectif=128057  borne=128057  gap=0.00%  résolution=0.03s
+    variables=2178, contraintes=261
+    machine 1 : 5[0,63] 11[63,163] 18[163,202]
+    machine 2 : 4[0,90] 10[90,128] 13[128,169] 15[169,204]
+    machine 3 : 3[0,43] 7[43,134] 16[134,178] 19[178,202]
+    machine 4 : 2[0,20] 8[20,78] 9[78,149] 14[149,184] 20[184,201]
+    machine 5 : 1[0,19] 6[19,101] 12[101,164] 17[164,200]
+    valeur de la solution : 128057
+    vérification : OK
+Résultat enregistré dans resultats/flot/instance6_20_5_0.json

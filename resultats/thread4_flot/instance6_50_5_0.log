@@ -1,0 +1,61 @@
+Set parameter TokenServer to value "lic-flex"
+Set parameter TimeLimit to value 300
+Set parameter Threads to value 4
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
+
+CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
+Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0
+Threads  4
+
+Optimize a model with 726 rows, 24170 columns and 71800 nonzeros
+Model fingerprint: 0xb0480812
+Variable types: 675 continuous, 23495 integer (23495 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [9e+01, 7e+04]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 5e+00]
+Found heuristic solution: objective 1064352.0000
+Presolve removed 18 rows and 18 columns
+Presolve time: 0.05s
+Presolved: 708 rows, 24152 columns, 71765 nonzeros
+Variable types: 0 continuous, 24152 integer (23509 binary)
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+  113147    1.0352335e+06   1.227436e+02   0.000000e+00      5s
+  114932    1.0352360e+06   0.000000e+00   0.000000e+00      5s
+
+Root relaxation: objective 1.035236e+06, 114932 iterations, 5.12 seconds (19.49 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 1035236.00    0   30 1064352.00 1035236.00  2.74%     -    5s
+H    0     0                    1035292.0000 1035236.00  0.01%     -    5s
+     0     0 1035236.00    0   61 1035292.00 1035236.00  0.01%     -    5s
+*    0     0               0    1035236.0000 1035236.00  0.00%     -    5s
+
+Explored 1 nodes (137204 simplex iterations) in 5.97 seconds (21.80 work units)
+Thread count was 4 (of 32 available processors)
+
+Solution count 3: 1.03524e+06 1.03529e+06 1.06435e+06 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 1.035236000000e+06, best bound 1.035236000000e+06, gap 0.0000%
+[flot, gurobi] instance6_50_5_0 : statut=OPTIMAL  objectif=1035236  borne=1035236  gap=0.00%  résolution=5.97s
+    variables=24170, contraintes=726
+    machine 1 : 5[0,41] 11[41,107] 14[107,176] 18[176,237] 22[237,272] 24[272,322] 30[322,386] 36[386,463] 42[463,557] 48[557,617]
+    machine 2 : 4[0,35] 9[35,81] 13[81,177] 19[177,253] 23[253,306] 31[306,403] 38[403,477] 41[477,559] 50[559,618]
+    machine 3 : 3[0,35] 8[35,97] 15[97,166] 20[166,255] 29[255,331] 33[331,426] 39[426,523] 45[523,539] 47[539,617]
+    machine 4 : 2[0,26] 7[26,76] 12[76,157] 17[157,250] 27[250,300] 28[300,329] 32[329,371] 34[371,399] 37[399,498] 43[498,585] 46[585,617]
+    machine 5 : 1[0,8] 6[8,41] 10[41,106] 16[106,181] 21[181,278] 26[278,325] 25[325,340] 35[340,423] 40[423,520] 44[520,602] 49[602,617]
+    valeur de la solution : 1035236
+    vérification : OK
+Résultat enregistré dans resultats/flot/instance6_50_5_0.json

@@ -1,0 +1,63 @@
+{
+  "instance": {
+    "nom": "instance1_20_5_0",
+    "fichier": "data/instances/instance1_20_5_0.txt",
+    "n": 20,
+    "m": 5
+  },
+  "modele": "ppc_affectation_element",
+  "solveur": "cpsat",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 4
+  },
+  "date": "2026-12-03T14:52:01",
+  "statistiques": {
+    "statut": "FEASIBLE",
+    "objectif": 7887,
+    "borne": 5680,
+    "gap": 27.98275643463928,
+    "temps_resolution": 300.007,
+    "variables": 240,
+    "contraintes": 320
+  },
+  "solution": {
+    "sequences": [
+      [
+        2,
+        17,
+        20,
+        4
+      ],
+      [
+        13,
+        3,
+        1,
+        11
+      ],
+      [
+        5,
+        18,
+        10,
+        19
+      ],
+      [
+        15,
+        6,
+        16,
+        12
+      ],
+      [
+        8,
+        7,
+        14,
+        9
+      ]
+    ],
+    "objectif": 7887
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

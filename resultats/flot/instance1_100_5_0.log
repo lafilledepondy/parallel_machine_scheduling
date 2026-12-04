@@ -1,16 +1,16 @@
 Set parameter TokenServer to value "lic-flex"
 Set parameter TimeLimit to value 300
-Set parameter Threads to value 4
+Set parameter Threads to value 8
 Set parameter MIPGap to value 0
 Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
 
 CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
-Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+Thread count: 32 physical cores, 32 logical processors, using up to 8 threads
 
 Non-default parameters:
 TimeLimit  300
 MIPGap  0
-Threads  4
+Threads  8
 
 Optimize a model with 1198 rows, 77244 columns and 230576 nonzeros
 Model fingerprint: 0x512371a1
@@ -32,30 +32,33 @@ Concurrent spin time: 0.00s
 
 Solved with primal simplex
 
-Root relaxation: objective 1.772285e+05, 69769 iterations, 3.90 seconds (15.36 work units)
+Root relaxation: objective 1.772285e+05, 69769 iterations, 3.85 seconds (15.36 work units)
 
     Nodes    |    Current Node    |     Objective Bounds      |     Work
  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
 
      0     0 177228.500    0  174 323981.000 177228.500  45.3%     -    4s
-H    0     0                    276232.00000 177228.500  35.8%     -    5s
-H    0     0                    178047.00000 177228.500  0.46%     -    8s
-H    0     0                    178045.00000 177228.500  0.46%     -    8s
-H    0     0                    177985.00000 177228.500  0.43%     -    8s
+H    0     0                    220625.00000 177228.500  19.7%     -    5s
+H    0     0                    220013.00000 177228.500  19.4%     -    7s
+H    0     0                    216650.00000 177228.500  18.2%     -    7s
+H    0     0                    215709.00000 177228.500  17.8%     -    7s
+H    0     0                    214964.00000 177228.500  17.6%     -    7s
+H    0     0                    214657.00000 177228.500  17.4%     -    7s
+H    0     0                    214647.00000 177228.500  17.4%     -    7s
 H    0     0                    177229.00000 177228.500  0.00%     -    9s
 
 Cutting planes:
-  Zero half: 21
+  Zero half: 8
   RLT: 2
 
-Explored 1 nodes (82580 simplex iterations) in 10.69 seconds (33.24 work units)
-Thread count was 4 (of 32 available processors)
+Explored 1 nodes (82580 simplex iterations) in 9.83 seconds (29.87 work units)
+Thread count was 8 (of 32 available processors)
 
-Solution count 6: 177229 177985 178045 ... 323981
+Solution count 9: 177229 214647 214657 ... 323981
 
 Optimal solution found (tolerance 0.00e+00)
 Best objective 1.772290000000e+05, best bound 1.772290000000e+05, gap 0.0000%
-[flot, gurobi] instance1_100_5_0 : statut=OPTIMAL  objectif=177229  borne=177229  gap=0.00%  résolution=10.70s
+[flot, gurobi] instance1_100_5_0 : statut=OPTIMAL  objectif=177229  borne=177229  gap=0.00%  résolution=9.85s
     variables=77244, contraintes=1198
     machine 1 : 6[0,15] 10[15,34] 13[34,45] 17[45,74] 24[74,91] 29[91,129] 31[129,144] 36[144,191] 41[191,244] 47[244,290] 51[290,372] 60[372,470] 66[470,504] 70[504,598] 76[598,688] 81[688,772] 86[772,852] 91[852,928] 100[928,1023]
     machine 2 : 5[0,15] 9[15,28] 14[28,53] 21[53,82] 26[82,117] 33[117,172] 40[172,229] 44[229,265] 49[265,329] 53[329,354] 57[354,400] 59[400,438] 65[438,536] 71[536,548] 72[548,623] 77[623,705] 83[705,791] 87[791,853] 93[853,942] 95[942,1010]

@@ -1,0 +1,56 @@
+Set parameter TokenServer to value "lic-flex"
+Set parameter TimeLimit to value 300
+Set parameter Threads to value 4
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (linux64 - "Debian GNU/Linux 13 (trixie)")
+
+CPU model: Intel(R) Core(TM) i9-14900, instruction set [SSE2|AVX|AVX2]
+Thread count: 32 physical cores, 32 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0
+Threads  4
+
+Optimize a model with 919 rows, 26156 columns and 77578 nonzeros
+Model fingerprint: 0x69f652fe
+Variable types: 868 continuous, 25288 integer (25288 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+00]
+  Objective range  [3e+01, 9e+03]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 3e+00]
+Found heuristic solution: objective 91919.000000
+Presolve removed 33 rows and 33 columns
+Presolve time: 0.06s
+Presolved: 886 rows, 26123 columns, 77511 nonzeros
+Variable types: 0 continuous, 26123 integer (25292 binary)
+
+Root simplex log...
+
+Iteration    Objective       Primal Inf.    Dual Inf.      Time
+  118892    8.9971425e+04   3.186383e+03   0.000000e+00      5s
+  141902    9.0335000e+04   0.000000e+00   0.000000e+00      7s
+
+Root relaxation: objective 9.033500e+04, 141902 iterations, 6.68 seconds (26.56 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+*    0     0               0    90335.000000 90335.0000  0.00%     -    6s
+
+Explored 1 nodes (141902 simplex iterations) in 6.75 seconds (26.79 work units)
+Thread count was 4 (of 32 available processors)
+
+Solution count 2: 90335 91919 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 9.033500000000e+04, best bound 9.033500000000e+04, gap 0.0000%
+[flot, gurobi] instance1_50_3_0 : statut=OPTIMAL  objectif=90335  borne=90335  gap=0.00%  résolution=6.75s
+    variables=26156, contraintes=919
+    machine 1 : 3[0,11] 4[11,27] 7[27,51] 10[51,79] 15[79,108] 18[108,143] 20[143,181] 24[181,220] 26[220,298] 30[298,335] 32[335,374] 34[374,469] 38[469,518] 41[518,615] 44[615,678] 47[678,771] 49[771,803]
+    machine 2 : 2[0,15] 6[15,36] 9[36,62] 11[62,87] 14[87,103] 16[103,119] 19[119,154] 22[154,190] 25[190,256] 28[256,273] 29[273,364] 35[364,439] 36[439,494] 39[494,572] 42[572,664] 46[664,757] 50[757,853]
+    machine 3 : 1[0,15] 5[15,36] 8[36,60] 12[60,82] 13[82,98] 17[98,126] 21[126,169] 23[169,225] 27[225,304] 31[304,342] 33[342,401] 37[401,493] 40[493,585] 43[585,647] 45[647,737] 48[737,808]
+    valeur de la solution : 90335
+    vérification : OK
+Résultat enregistré dans resultats/flot/instance1_50_3_0.json
