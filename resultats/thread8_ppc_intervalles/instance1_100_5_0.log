@@ -1,0 +1,876 @@
+
+Starting CP-SAT solver v9.15.6755
+Parameters: max_time_in_seconds: 300 log_search_progress: true num_workers: 8
+
+Initial optimization model '': (model_fingerprint: 0x68c06d017dea161b)
+#Variables: 700 (#ints: 100 in objective) (600 primary variables)
+  - 500 Booleans in [0,1]
+  - 112 different domains in [0,1107] with a largest complexity of 1.
+#kExactlyOne: 100 (#literals: 500)
+#kInterval: 600 (#enforced: 500)
+#kNoOverlap: 5 (#intervals: 500, #optional: 500)
+
+Starting presolve at 0.00s
+  7.58e-05s  0.00e+00d  [DetectDominanceRelations] 
+  8.03e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  6.58e-06s  0.00e+00d  [ExtractEncodingFromLinear] #potential_supersets=100 
+  1.53e-05s  0.00e+00d  [DetectDuplicateColumns] 
+  8.20e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 1'305 nodes and 2'000 arcs.
+[Symmetry] Symmetry computation done. time: 0.00104744 dtime: 0.00255092
+[Symmetry] #generators: 12, average support size: 74.6667
+[Symmetry] 100 orbits on 516 variables with sizes: 10,10,10,10,10,10,10,10,5,5,...
+[Symmetry] Num fixable by binary propagation in orbit: 4 / 10
+[Symmetry] Found orbitope of size 6 x 2
+[SAT presolve] num removable Booleans: 0 / 500
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:5 literals:10 vars:6 one_side_vars:6 simple_definition:0 singleton_clauses:0
+[SAT presolve] [4.257e-06s] clauses:5 literals:10 vars:6 one_side_vars:6 simple_definition:0 singleton_clauses:0
+[SAT presolve] [1.0299e-05s] clauses:5 literals:10 vars:6 one_side_vars:6 simple_definition:0 singleton_clauses:0
+  1.90e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=400 
+  3.13e-03s  3.77e-04d  [Probe] #probed=990 #fixed_bools=1 
+  8.29e-06s  6.05e-07d  [MaxClique] 
+  5.55e-05s  0.00e+00d  [DetectDominanceRelations] 
+  3.02e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.36e-05s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  8.13e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  1.78e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=396 
+  1.45e-06s  0.00e+00d  [DetectDominatedLinearConstraints] 
+  1.39e-06s  0.00e+00d  [DetectDifferentVariables] 
+  2.60e-05s  1.49e-06d  [ProcessSetPPC] #relevant_constraints=99 
+  3.17e-05s  0.00e+00d  [TransformClausesToExactlyOne] 
+  1.50e-06s  0.00e+00d  [DetectEncodedComplexDomains] 
+  1.95e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  4.14e-05s  7.18e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  1.05e-05s  7.93e-06d  [FindBigVerticalLinearOverlap] 
+  1.50e-06s  0.00e+00d  [FindBigHorizontalLinearOverlap] 
+  6.09e-06s  0.00e+00d  [MergeClauses] 
+  5.27e-05s  0.00e+00d  [DetectDominanceRelations] 
+  2.52e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  5.08e-05s  0.00e+00d  [DetectDominanceRelations] 
+  2.49e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  7.48e-06s  0.00e+00d  [DetectDuplicateColumns] 
+  7.64e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 1'300 nodes and 1'982 arcs.
+[Symmetry] Symmetry computation done. time: 0.000705093 dtime: 0.0018084
+[Symmetry] #generators: 10, average support size: 67.8
+[Symmetry] 106 orbits on 424 variables with sizes: 8,8,8,8,8,8,8,4,4,4,...
+[Symmetry] Num fixable by binary propagation in orbit: 3 / 8
+[Symmetry] Found orbitope of size 6 x 2
+[SAT presolve] num removable Booleans: 0 / 495
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:4 literals:8 vars:5 one_side_vars:5 simple_definition:0 singleton_clauses:0
+[SAT presolve] [3.195e-06s] clauses:4 literals:8 vars:5 one_side_vars:5 simple_definition:0 singleton_clauses:0
+[SAT presolve] [8.736e-06s] clauses:4 literals:8 vars:5 one_side_vars:5 simple_definition:0 singleton_clauses:0
+  1.86e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=396 
+  3.13e-03s  3.77e-04d  [Probe] #probed=984 #equiv=1 #new_binary_clauses=1 
+  7.46e-06s  6.59e-07d  [MaxClique] Merged 4 constraints with 8 literals into 1 constraint with 5 literals
+  5.69e-05s  0.00e+00d  [DetectDominanceRelations] 
+  2.54e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.52e-05s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  7.84e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  1.77e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=393 
+  1.20e-06s  0.00e+00d  [DetectDominatedLinearConstraints] 
+  1.32e-06s  0.00e+00d  [DetectDifferentVariables] 
+  2.56e-05s  1.49e-06d  [ProcessSetPPC] #relevant_constraints=99 
+  3.21e-05s  0.00e+00d  [TransformClausesToExactlyOne] #num_amos=1 
+  1.35e-06s  0.00e+00d  [DetectEncodedComplexDomains] 
+  1.86e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  3.86e-05s  7.12e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  9.79e-06s  7.90e-06d  [FindBigVerticalLinearOverlap] 
+  1.39e-06s  0.00e+00d  [FindBigHorizontalLinearOverlap] 
+  4.18e-06s  0.00e+00d  [MergeClauses] 
+  5.31e-05s  0.00e+00d  [DetectDominanceRelations] 
+  2.30e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  5.11e-05s  0.00e+00d  [DetectDominanceRelations] 
+  2.25e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  7.55e-06s  0.00e+00d  [DetectDuplicateColumns] 
+  7.46e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+[Symmetry] Graph for symmetry has 1'298 nodes and 1'974 arcs.
+[Symmetry] Symmetry computation done. time: 0.000493311 dtime: 0.00124593
+[Symmetry] #generators: 8, average support size: 58
+[Symmetry] 110 orbits on 330 variables with sizes: 6,6,6,6,6,6,3,3,3,3,...
+[Symmetry] Num fixable by binary propagation in orbit: 2 / 6
+[Symmetry] Found orbitope of size 6 x 2
+[SAT presolve] num removable Booleans: 0 / 491
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:3 literals:6 vars:4 one_side_vars:4 simple_definition:0 singleton_clauses:0
+[SAT presolve] [3.439e-06s] clauses:3 literals:6 vars:4 one_side_vars:4 simple_definition:0 singleton_clauses:0
+[SAT presolve] [8.614e-06s] clauses:3 literals:6 vars:4 one_side_vars:4 simple_definition:0 singleton_clauses:0
+  1.87e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=393 
+  3.03e-03s  3.76e-04d  [Probe] #probed=980 #new_binary_clauses=1 
+  8.53e-06s  1.31e-06d  [MaxClique] Merged 4 constraints with 11 literals into 2 constraints with 9 literals
+  5.52e-05s  0.00e+00d  [DetectDominanceRelations] 
+  2.55e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.41e-05s  0.00e+00d  [ProcessAtMostOneAndLinear] 
+  8.69e-05s  0.00e+00d  [DetectDuplicateConstraints] 
+  1.78e-04s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=391 
+  1.20e-06s  0.00e+00d  [DetectDominatedLinearConstraints] 
+  1.21e-06s  0.00e+00d  [DetectDifferentVariables] 
+  3.45e-05s  1.49e-06d  [ProcessSetPPC] #relevant_constraints=100 
+  3.60e-05s  0.00e+00d  [TransformClausesToExactlyOne] #num_amos=2 
+  1.40e-06s  0.00e+00d  [DetectEncodedComplexDomains] 
+  1.78e-06s  0.00e+00d  [FindAlmostIdenticalLinearConstraints] 
+  3.94e-05s  7.08e-05d  [FindBigAtMostOneAndLinearOverlap] 
+  9.93e-06s  7.89e-06d  [FindBigVerticalLinearOverlap] 
+  1.39e-06s  0.00e+00d  [FindBigHorizontalLinearOverlap] 
+  5.62e-06s  0.00e+00d  [MergeClauses] 
+  5.36e-05s  0.00e+00d  [DetectDominanceRelations] 
+  2.29e-04s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  1.38e-04s  0.00e+00d  [MergeNoOverlap] 
+  1.35e-06s  0.00e+00d  [MergeNoOverlap2D] 
+  5.49e-05s  0.00e+00d  [ExpandObjective] #entries=1'946 #tight_variables=488 #tight_constraints=98 
+
+Presolve summary:
+  - 101 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 8 times.
+  - rule 'TODO interval: same interval with different enforcement?' was applied 2'369 times.
+  - rule 'affine: new relation' was applied 101 times.
+  - rule 'at_most_one: removed literals' was applied 5 times.
+  - rule 'at_most_one: size one' was applied 5 times.
+  - rule 'at_most_one: transformed into max clique' was applied 2 times.
+  - rule 'enforcement: false literal' was applied 9 times.
+  - rule 'enforcement: true literal' was applied 1 time.
+  - rule 'exactly_one: removed literals' was applied 1 time.
+  - rule 'exactly_one: satisfied' was applied 1 time.
+  - rule 'exactly_one: x and not(x)' was applied 3 times.
+  - rule 'intervals: removed unused interval' was applied 109 times.
+  - rule 'linear: empty' was applied 500 times.
+  - rule 'linear: fixed or dup variables' was applied 500 times.
+  - rule 'linear: remapped using affine relations' was applied 1'000 times.
+  - rule 'no_overlap: removed absent intervals' was applied 9 times.
+  - rule 'presolve: 10 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'symmetry: added orbit symmetry breaking implications' was applied 3 times.
+  - rule 'symmetry: fixed to false in general orbit' was applied 9 times.
+
+Presolved optimization model '': (model_fingerprint: 0x56df4f2f453fa3f9)
+#Variables: 589 (#ints: 100 in objective) (491 primary variables)
+  - 489 Booleans in [0,1]
+  - 2 in [0,1008]
+  - 2 in [0,1009]
+  - 2 in [0,1012]
+  - 1 in [0,1013]
+  - 1 in [0,1015]
+  - 1 in [0,1017]
+  - 2 in [0,1018]
+  - 1 in [0,1020]
+  - 1 in [0,1021]
+  - 2 in [0,1022]
+  - 2 in [0,1023]
+  - 2 in [0,1025]
+  - 2 in [0,1026]
+  - 4 in [0,1027]
+  - 1 in [0,1029]
+  - 1 in [0,1030]
+  - 1 in [0,1031]
+  - 2 in [0,1032]
+  - 1 in [0,1037]
+  - 3 in [0,1038]
+  - 2 in [0,1039]
+  - 2 in [0,1043]
+  - 2 in [0,1045]
+  - 1 in [0,1046]
+  - 1 in [0,1047]
+  - 1 in [0,1049]
+  - 1 in [0,1050]
+  - 2 in [0,1052]
+  - 2 in [0,1053]
+  - 4 in [0,1054]
+  - 1 in [0,1058]
+  - 1 in [0,1059]
+  - 2 in [0,1060]
+  - 2 in [0,1061]
+  - 1 in [0,1063]
+  - 1 in [0,1065]
+  - 1 in [0,1068]
+  - 2 in [0,1069]
+  - 1 in [0,1071]
+  - 2 in [0,1072]
+  - 1 in [0,1073]
+  - 1 in [0,1074]
+  - 1 in [0,1075]
+  - 4 in [0,1078]
+  - 1 in [0,1079]
+  - 2 in [0,1082]
+  - 1 in [0,1084]
+  - 1 in [0,1088]
+  - 3 in [0,1089]
+  - 4 in [0,1090]
+  - 4 in [0,1092]
+  - 1 in [0,1093]
+  - 2 in [0,1094]
+  - 1 in [0,1095]
+  - 4 in [0,1096]
+  - 3 in [0,1097]
+#kAtMostOne: 2 (#literals: 9)
+#kExactlyOne: 98 (#literals: 488)
+#kInterval: 491 (#enforced: 490)
+#kNoOverlap: 5 (#intervals: 491, #optional: 490)
+[Symmetry] Graph for symmetry has 1'187 nodes and 1'971 arcs.
+[Symmetry] Symmetry computation done. time: 0.000264494 dtime: 0.0006949
+[Symmetry] #generators: 6, average support size: 42.3333
+[Symmetry] 112 orbits on 234 variables with sizes: 4,4,4,4,4,2,2,2,2,2,...
+[Symmetry] Found orbitope of size 6 x 2
+
+Preloading model.
+#Bound   0.02s best:inf   next:[28877,643167] initial_domain
+#Model   0.02s var:589/589 constraints:596/596
+
+Starting search at 0.02s with 8 workers.
+6 full problem subsolvers: [core, default_lp, fixed, max_lp_sym, no_lp, quick_restart]
+2 first solution subsolvers: [fj, fs_random_no_lp]
+13 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns, scheduling_intervals_lns, scheduling_precedences_lns, scheduling_resource_windows_lns, scheduling_time_window_lns]
+3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
+
+#1       0.03s best:371603 next:[28877,371602] quick_restart
+#2       0.03s best:317915 next:[28877,317914] default_lp
+#3       0.03s best:317587 next:[28877,317586] no_lp
+#Bound   0.15s best:317587 next:[28887,317586] bool_core (num_cores=1 [size:6 mw:10 d:3] a=95 d=3 fixed=0/593 clauses=295)
+#Bound   0.16s best:317587 next:[28897,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=1/604 clauses=332)
+#Bound   0.16s best:317587 next:[28907,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=2/615 clauses=374)
+#Bound   0.16s best:317587 next:[28917,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=3/626 clauses=436)
+#Bound   0.16s best:317587 next:[28927,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=4/637 clauses=526)
+#Bound   0.16s best:317587 next:[28937,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=5/648 clauses=579)
+#Bound   0.17s best:317587 next:[28947,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=6/659 clauses=689)
+#Bound   0.17s best:317587 next:[28957,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=7/670 clauses=759)
+#Bound   0.17s best:317587 next:[28967,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=8/681 clauses=848)
+#Bound   0.17s best:317587 next:[28977,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=9/692 clauses=934)
+#Bound   0.18s best:317587 next:[28987,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=10/703 clauses=1'026)
+#Bound   0.18s best:317587 next:[28997,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=11/714 clauses=1'130)
+#Bound   0.18s best:317587 next:[29007,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=12/725 clauses=1'250)
+#Bound   0.18s best:317587 next:[29017,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=13/736 clauses=1'345)
+#Bound   0.19s best:317587 next:[29027,317586] bool_core (num_cores=1 [cover] a=95 d=3 fixed=14/747 clauses=1'449)
+#4       0.38s best:305222 next:[29027,305221] default_lp
+#5       0.40s best:305130 next:[29027,305129] default_lp
+#6       0.42s best:304890 next:[29027,304889] default_lp
+#7       0.44s best:304641 next:[29027,304640] default_lp
+#8       0.48s best:304597 next:[29027,304596] default_lp
+#9       0.50s best:304552 next:[29027,304551] default_lp
+#10      0.62s best:289941 next:[29027,289940] default_lp
+#11      0.63s best:283350 next:[29027,283349] default_lp
+#12      0.67s best:276270 next:[29027,276269] default_lp
+#Bound   0.72s best:276270 next:[29037,276269] bool_core (num_cores=2 [size:2 mw:10 d:4] a=94 d=4 fixed=14/758 clauses=1'553)
+#Bound   0.73s best:276270 next:[29047,276269] bool_core (num_cores=2 [cover] a=94 d=4 fixed=15/771 clauses=1'799)
+#Bound   0.74s best:276270 next:[29057,276269] bool_core (num_cores=2 [cover] a=94 d=4 fixed=16/784 clauses=2'112)
+#Bound   0.77s best:276270 next:[29067,276269] bool_core (num_cores=2 [cover] a=94 d=4 fixed=17/797 clauses=2'490)
+#Bound   0.79s best:276270 next:[29077,276269] bool_core (num_cores=2 [cover] a=94 d=4 fixed=18/810 clauses=2'899)
+#Bound   0.98s best:276270 next:[29157,276269] bool_core (num_cores=2 [cover] a=94 d=4 fixed=26/914 clauses=6'039) [skipped_logs=7]
+#13      1.50s best:269391 next:[29227,269390] graph_var_lns (d=5.00e-01 s=12 t=0.10 p=0.00 stall=0 h=base)
+#Bound   2.05s best:269391 next:[29287,269390] bool_core (num_cores=3 [cover] a=93 d=5 fixed=38/1103 clauses=15'336) [skipped_logs=12]
+#14      2.71s best:252812 next:[29317,252811] scheduling_time_window_lns (d=5.00e-01 s=17 t=0.10 p=0.00 stall=0 h=base)
+#15      3.02s best:246908 next:[29317,246907] scheduling_resource_windows_lns (d=5.00e-01 s=18 t=0.10 p=0.00 stall=0 h=base)
+#Bound   2.38s best:269391 next:[29317,269390] bool_core (num_cores=3 [cover] a=93 d=5 fixed=41/1148 clauses=12'183) [skipped_logs=2]
+#16      4.00s best:239383 next:[29317,239382] scheduling_resource_windows_lns (d=2.93e-01 s=25 t=0.10 p=0.00 stall=0 h=base)
+#Bound   4.10s best:239383 next:[29327,239382] bool_core (num_cores=4 [size:1 mw:10] a=93 d=5 fixed=42/1163 clauses=11'178)
+#17      4.70s best:237211 next:[29337,237210] graph_dec_lns (d=2.93e-01 s=32 t=0.10 p=0.00 stall=1 h=base)
+#18      4.75s best:233707 next:[29347,233706] rnd_var_lns (d=2.93e-01 s=31 t=0.10 p=0.00 stall=0 h=base)
+#Bound   4.73s best:237211 next:[29347,237210] bool_core (num_cores=6 [size:1 mw:10] a=93 d=5 fixed=44/1193 clauses=15'556) [skipped_logs=1]
+#19      5.07s best:224466 next:[29357,224465] scheduling_time_window_lns (d=1.86e-01 s=35 t=0.10 p=0.00 stall=0 h=base)
+#20      5.45s best:223863 next:[29377,223862] graph_dec_lns (d=2.79e-01 s=42 t=0.10 p=0.33 stall=1 h=base)
+#21      5.81s best:223654 next:[29407,223653] rnd_var_lns (d=1.86e-01 s=46 t=0.10 p=0.00 stall=0 h=base)
+#22      6.00s best:222070 next:[29417,222069] rnd_var_lns (d=2.79e-01 s=47 t=0.10 p=0.33 stall=0 h=base)
+#Bound   5.89s best:223654 next:[29417,223653] bool_core (num_cores=8 [cover] a=92 d=6 fixed=50/1308 clauses=17'987) [skipped_logs=6]
+#23      6.18s best:220972 next:[29427,220971] scheduling_resource_windows_lns (d=2.79e-01 s=48 t=0.10 p=0.33 stall=0 h=base)
+#24      6.75s best:220859 next:[29447,220858] scheduling_time_window_lns (d=1.24e-01 s=52 t=0.10 p=0.00 stall=0 h=base)
+#25      6.76s best:220813 next:[29447,220812] rnd_var_lns (d=1.92e-01 s=55 t=0.10 p=0.25 stall=0 h=base)
+#Bound   6.98s best:220813 next:[29457,220812] bool_core (num_cores=12 [size:1 mw:10] a=92 d=6 fixed=54/1376 clauses=25'716) [skipped_logs=3]
+#26      7.11s best:219775 next:[29457,219774] rnd_var_lns (d=2.71e-01 s=56 t=0.10 p=0.40 stall=0 h=base)
+#27      7.13s best:218417 next:[29457,218416] graph_var_lns (d=1.86e-01 s=59 t=0.10 p=0.00 stall=1 h=base)
+#28      7.36s best:217478 next:[29457,217477] graph_var_lns (d=2.79e-01 s=60 t=0.10 p=0.33 stall=0 h=base)
+#29      7.41s best:215294 next:[29457,215293] graph_dec_lns (d=2.86e-01 s=61 t=0.10 p=0.40 stall=1 h=base)
+#30      7.41s best:215078 next:[29457,215077] ls_restart_decay_compound(batch:1 lin{mvs:0 evals:0} gen{mvs:1 evals:98} comp{mvs:1 btracks:0} #w_updates:0 #perturb:0)
+#31      7.65s best:212399 next:[29457,212398] scheduling_time_window_lns (d=8.55e-02 s=65 t=0.10 p=0.00 stall=0 h=base)
+#32      7.73s best:211998 next:[29457,211997] scheduling_time_window_lns (d=1.20e-01 s=67 t=0.10 p=0.20 stall=0 h=base)
+#Bound   8.12s best:211998 next:[29467,211997] bool_core (num_cores=13 [size:1 mw:10] a=92 d=6 fixed=55/1393 clauses=18'249)
+#33      8.23s best:211922 next:[29467,211921] graph_var_lns (d=1.92e-01 s=71 t=0.10 p=0.25 stall=0 h=base)
+#34      8.25s best:207643 next:[29467,207642] scheduling_time_window_lns (d=1.66e-01 s=69 t=0.10 p=0.33 stall=0 h=base)
+#35      8.25s best:207567 next:[29467,207566] scheduling_time_window_lns (d=1.66e-01 s=69 t=0.10 p=0.33 stall=0 h=base) [combined with: graph_var_lns (d=1.9...]
+#36      8.28s best:203135 next:[29467,203134] graph_dec_lns (d=2.81e-01 s=74 t=0.10 p=0.43 stall=1 h=base)
+#37      8.57s best:202680 next:[29477,202679] scheduling_resource_windows_lns (d=2.86e-01 s=75 t=0.10 p=0.40 stall=0 h=base)
+#Bound   9.05s best:202680 next:[29497,202679] bool_core (num_cores=16 [size:1 mw:10] a=92 d=6 fixed=58/1444 clauses=25'225) [skipped_logs=2]
+#38      9.13s best:202392 next:[29497,202391] graph_dec_lns (d=3.75e-01 s=77 t=0.10 p=0.50 stall=0 h=base)
+#39      9.63s best:202177 next:[29507,202176] rnd_cst_lns (d=1.20e-01 s=89 t=0.10 p=0.20 stall=4 h=base)
+#40      9.76s best:201166 next:[29517,201165] scheduling_time_window_lns (d=1.23e-01 s=92 t=0.10 p=0.29 stall=0 h=base)
+#41      9.78s best:201004 next:[29517,201003] graph_cst_lns (d=6.07e-02 s=94 t=0.10 p=0.00 stall=5 h=base)
+#42      9.99s best:200604 next:[29527,200603] graph_var_lns (d=2.66e-01 s=97 t=0.10 p=0.43 stall=1 h=base)
+#Bound   9.94s best:201004 next:[29527,201003] bool_core (num_cores=19 [size:1 mw:10] a=91 d=7 fixed=60/1499 clauses=22'829) [skipped_logs=2]
+#43     10.23s best:200574 next:[29537,200573] scheduling_resource_windows_lns (d=2.08e-01 s=99 t=0.10 p=0.33 stall=0 h=base)
+#44     10.24s best:200478 next:[29537,200477] graph_arc_lns (d=8.55e-02 s=101 t=0.10 p=0.00 stall=4 h=base)
+#45     10.37s best:200375 next:[29547,200374] graph_arc_lns (d=1.20e-01 s=102 t=0.10 p=0.20 stall=0 h=base)
+#46     10.96s best:200339 next:[29567,200338] rnd_var_lns (d=2.00e-01 s=107 t=0.10 p=0.38 stall=2 h=base)
+#Bound  10.73s best:200375 next:[29567,200374] bool_core (num_cores=23 [size:1 mw:10] a=91 d=7 fixed=64/1575 clauses=30'055) [skipped_logs=3]
+#47     11.16s best:200297 next:[29567,200296] rnd_var_lns (d=2.63e-01 s=111 t=0.10 p=0.44 stall=0 h=base)
+#48     11.81s best:199106 next:[29577,199105] graph_dec_lns (d=2.85e-01 s=117 t=0.10 p=0.44 stall=0 h=base)
+#Bound  11.92s best:199106 next:[29587,199105] bool_core (num_cores=25 [size:1 mw:10] a=91 d=7 fixed=66/1613 clauses=28'955) [skipped_logs=1]
+#49     12.14s best:198703 next:[29587,198702] graph_arc_lns (d=1.23e-01 s=120 t=0.10 p=0.29 stall=1 h=base)
+#50     12.29s best:198467 next:[29597,198466] graph_cst_lns (d=1.41e-01 s=125 t=0.10 p=0.42 stall=1 h=base)
+#51     12.38s best:198191 next:[29597,198190] scheduling_time_window_lns (d=1.24e-01 s=123 t=0.10 p=0.33 stall=1 h=base)
+#52     12.56s best:198139 next:[29607,198138] rins_lp_lns (d=3.26e-02 s=133 t=0.10 p=0.00 stall=0 h=base)
+#53     12.93s best:197862 next:[29617,197861] rnd_var_lns (d=2.65e-01 s=138 t=0.10 p=0.45 stall=1 h=base)
+#Bound  12.95s best:197862 next:[29627,197861] bool_core (num_cores=29 [size:1 mw:10] a=91 d=7 fixed=70/1689 clauses=31'973) [skipped_logs=3]
+#54     13.18s best:197794 next:[29627,197793] rnd_var_lns (d=3.39e-01 s=139 t=0.10 p=0.50 stall=0 h=base)
+#55     13.22s best:197627 next:[29627,197626] graph_arc_lns (d=9.20e-02 s=142 t=0.10 p=0.25 stall=0 h=base)
+#56     13.38s best:197276 next:[29637,197275] graph_arc_lns (d=1.21e-01 s=143 t=0.10 p=0.33 stall=0 h=base)
+#57     13.38s best:197087 next:[29637,197086] graph_dec_lns (d=2.82e-01 s=145 t=0.10 p=0.45 stall=1 h=base)
+#58     13.79s best:197025 next:[29647,197024] graph_dec_lns (d=3.60e-01 s=146 t=0.10 p=0.50 stall=0 h=base)
+#59     13.84s best:196950 next:[29647,196949] graph_dec_lns (d=3.60e-01 s=147 t=0.10 p=0.50 stall=0 h=base)
+#60     13.84s best:196888 next:[29647,196887] graph_dec_lns (d=3.60e-01 s=147 t=0.10 p=0.50 stall=0 h=base) [combined with: graph_dec_lns (d=3.6...]
+#61     13.94s best:196885 next:[29647,196884] rins_lp_lns (d=3.30e-02 s=151 t=0.10 p=0.11 stall=1 h=base)
+#62     13.99s best:196522 next:[29647,196521] scheduling_resource_windows_lns (d=1.60e-01 s=153 t=0.10 p=0.33 stall=2 h=base)
+#Bound  13.99s best:196522 next:[29657,196521] bool_core (num_cores=32 [size:1 mw:10] a=91 d=7 fixed=73/1746 clauses=39'905) [skipped_logs=2]
+#63     14.05s best:196057 next:[29657,196056] graph_arc_lns (d=9.30e-02 s=156 t=0.10 p=0.30 stall=0 h=base)
+#64     14.06s best:195521 next:[29657,195520] graph_arc_lns (d=1.20e-01 s=157 t=0.10 p=0.36 stall=0 h=base)
+#65     14.13s best:195258 next:[29657,195257] graph_var_lns (d=2.07e-01 s=158 t=0.10 p=0.40 stall=1 h=base)
+#66     14.44s best:195218 next:[29667,195217] graph_arc_lns (d=1.53e-01 s=161 t=0.10 p=0.42 stall=0 h=base)
+#67     14.54s best:195175 next:[29667,195174] rnd_var_lns (d=2.68e-01 s=165 t=0.10 p=0.46 stall=0 h=base)
+#68     15.00s best:195022 next:[29667,195021] rins_lp_lns (d=1.97e-02 s=167 t=0.10 p=0.09 stall=0 h=base)
+#Bound  14.30s best:195258 next:[29667,195257] bool_core (num_cores=33 [size:1 mw:10] a=91 d=7 fixed=74/1765 clauses=30'987) [skipped_logs=0]
+#69     15.50s best:194446 next:[29677,194445] rnd_var_lns (d=3.37e-01 s=170 t=0.10 p=0.50 stall=0 h=base)
+#70     15.76s best:194181 next:[29687,194180] graph_arc_lns (d=1.21e-01 s=177 t=0.10 p=0.38 stall=0 h=base)
+#71     15.98s best:193720 next:[29687,193719] graph_arc_lns (d=1.52e-01 s=179 t=0.10 p=0.43 stall=0 h=base)
+#Bound  16.06s best:193720 next:[29697,193719] bool_core (num_cores=36 [size:1 mw:10] a=91 d=7 fixed=77/1822 clauses=38'649) [skipped_logs=2]
+#72     16.52s best:193519 next:[29707,193518] graph_cst_lns (d=1.14e-01 s=198 t=0.10 p=0.40 stall=2 h=base)
+#Bound  17.09s best:193519 next:[29717,193518] bool_core (num_cores=38 [size:1 mw:10] a=91 d=7 fixed=79/1860 clauses=36'936) [skipped_logs=1]
+#73     17.19s best:193508 next:[29717,193507] scheduling_resource_windows_lns (d=3.41e-01 s=205 t=0.10 p=0.50 stall=4 h=base)
+#74     17.21s best:193423 next:[29717,193422] graph_dec_lns (d=2.26e-01 s=209 t=0.10 p=0.43 stall=0 h=base)
+#75     17.32s best:193291 next:[29717,193290] graph_dec_lns (d=2.82e-01 s=211 t=0.10 p=0.47 stall=0 h=base)
+#76     17.40s best:192242 next:[29717,192241] scheduling_intervals_lns (d=4.41e-02 s=210 t=0.10 p=0.00 stall=6 h=base)
+#77     17.78s best:192236 next:[29717,192235] graph_var_lns (d=3.39e-01 s=215 t=0.10 p=0.50 stall=3 h=base)
+#78     18.07s best:192177 next:[29727,192176] graph_dec_lns (d=3.51e-01 s=216 t=0.10 p=0.50 stall=0 h=base)
+#79     18.07s best:192171 next:[29727,192170] graph_dec_lns (d=3.51e-01 s=216 t=0.10 p=0.50 stall=0 h=base) [combined with: graph_var_lns (d=3.3...]
+#Bound  17.82s best:192236 next:[29727,192235] bool_core (num_cores=39 [size:1 mw:10] a=91 d=7 fixed=80/1879 clauses=37'436) [skipped_logs=0]
+#80     18.12s best:191787 next:[29727,191786] graph_dec_lns (d=3.51e-01 s=217 t=0.10 p=0.50 stall=0 h=base)
+#81     18.13s best:191759 next:[29727,191758] rins_lp_lns (d=2.04e-02 s=220 t=0.10 p=0.29 stall=9 h=base)
+#82     18.34s best:191677 next:[29727,191676] scheduling_intervals_lns (d=3.26e-02 s=222 t=0.10 p=0.00 stall=0 h=base)
+#83     18.41s best:191673 next:[29727,191672] graph_arc_lns (d=9.79e-02 s=224 t=0.10 p=0.38 stall=0 h=base)
+#84     18.77s best:191051 next:[29727,191050] graph_cst_lns (d=9.32e-02 s=230 t=0.10 p=0.39 stall=2 h=base)
+#85     19.07s best:190811 next:[29737,190810] scheduling_time_window_lns (d=1.29e-01 s=232 t=0.10 p=0.40 stall=4 h=base)
+#Bound  18.98s best:191051 next:[29737,191050] bool_core (num_cores=40 [size:1 mw:10] a=91 d=7 fixed=81/1898 clauses=39'039) [skipped_logs=0]
+#86     19.16s best:190638 next:[29737,190637] graph_cst_lns (d=1.14e-01 s=234 t=0.10 p=0.42 stall=0 h=base)
+#87     19.57s best:190593 next:[29737,190592] rnd_var_lns (d=3.29e-01 s=239 t=0.10 p=0.50 stall=2 h=base)
+#88     19.59s best:190563 next:[29737,190562] rnd_cst_lns (d=8.49e-02 s=243 t=0.10 p=0.38 stall=10 h=stalling)
+#89     19.69s best:189642 next:[29737,189641] scheduling_intervals_lns (d=2.44e-02 s=240 t=0.10 p=0.00 stall=0 h=base)
+#90     19.69s best:189568 next:[29737,189567] graph_arc_lns (d=9.84e-02 s=249 t=0.10 p=0.39 stall=1 h=base)
+#91     19.98s best:189533 next:[29747,189532] rins_lp_lns (d=2.49e-02 s=252 t=0.10 p=0.35 stall=4 h=base)
+#Bound  19.71s best:189568 next:[29747,189567] bool_core (num_cores=41 [size:1 mw:10] a=91 d=7 fixed=82/1917 clauses=39'795) [skipped_logs=0]
+#92     20.18s best:189420 next:[29747,189419] graph_cst_lns (d=1.15e-01 s=255 t=0.10 p=0.43 stall=1 h=base)
+#93     20.39s best:188613 next:[29757,188612] scheduling_intervals_lns (d=3.21e-02 s=256 t=0.10 p=0.11 stall=0 h=base)
+#94     20.66s best:188572 next:[29757,188571] scheduling_resource_windows_lns (d=2.19e-01 s=259 t=0.10 p=0.44 stall=0 h=base)
+#95     20.66s best:188326 next:[29757,188325] graph_arc_lns (d=1.21e-01 s=264 t=0.10 p=0.43 stall=2 h=base)
+#96     20.74s best:188260 next:[29757,188259] graph_arc_lns (d=1.46e-01 s=265 t=0.10 p=0.45 stall=0 h=base)
+#97     20.76s best:188072 next:[29757,188071] graph_var_lns (d=2.18e-01 s=268 t=0.10 p=0.44 stall=0 h=base)
+#98     20.85s best:187992 next:[29757,187991] graph_var_lns (d=2.69e-01 s=270 t=0.10 p=0.47 stall=0 h=base)
+#99     21.03s best:187749 next:[29757,187748] scheduling_intervals_lns (d=2.47e-02 s=269 t=0.10 p=0.10 stall=0 h=base)
+#Bound  20.39s best:189420 next:[29757,189419] bool_core (num_cores=42 [size:1 mw:10] a=91 d=7 fixed=83/1936 clauses=44'269) [skipped_logs=0]
+#100    21.55s best:187615 next:[29767,187614] graph_dec_lns (d=2.83e-01 s=274 t=0.10 p=0.47 stall=1 h=base)
+#101    21.94s best:187335 next:[29767,187334] scheduling_time_window_lns (d=8.41e-02 s=281 t=0.10 p=0.35 stall=1 h=base)
+#Bound  21.45s best:187749 next:[29767,187748] bool_core (num_cores=43 [size:1 mw:10] a=91 d=7 fixed=84/1955 clauses=39'616) [skipped_logs=0]
+#102    22.33s best:187330 next:[29767,187329] graph_arc_lns (d=1.74e-01 s=284 t=0.10 p=0.48 stall=1 h=base)
+#103    22.37s best:186845 next:[29767,186844] graph_cst_lns (d=7.87e-02 s=288 t=0.10 p=0.39 stall=1 h=base)
+#104    22.76s best:185941 next:[29767,185940] scheduling_intervals_lns (d=1.92e-02 s=294 t=0.10 p=0.09 stall=0 h=base)
+#105    22.81s best:185782 next:[29767,185781] scheduling_intervals_lns (d=1.92e-02 s=295 t=0.10 p=0.09 stall=0 h=base)
+#106    22.81s best:184878 next:[29767,184877] scheduling_intervals_lns (d=1.92e-02 s=295 t=0.10 p=0.09 stall=0 h=base) [combined with: scheduling_intervals...]
+#Bound  23.07s best:184878 next:[29777,184877] bool_core (num_cores=44 [size:1 mw:10] a=91 d=7 fixed=85/1974 clauses=43'315)
+#107    23.10s best:184698 next:[29777,184697] graph_dec_lns (d=3.40e-01 s=300 t=0.10 p=0.50 stall=2 h=base)
+#108    23.17s best:184621 next:[29777,184620] scheduling_resource_windows_lns (d=1.44e-01 s=303 t=0.10 p=0.39 stall=0 h=base)
+#109    23.18s best:184513 next:[29777,184512] graph_dec_lns (d=3.40e-01 s=301 t=0.10 p=0.50 stall=2 h=base) [combined with: scheduling_resource_...]
+#110    23.97s best:184468 next:[29777,184467] rnd_var_lns (d=3.24e-01 s=312 t=0.10 p=0.50 stall=2 h=base)
+#Bound  24.20s best:184468 next:[29787,184467] bool_core (num_cores=45 [size:1 mw:10] a=91 d=7 fixed=86/1993 clauses=43'204)
+#111    24.54s best:184424 next:[29787,184423] rnd_cst_lns (d=8.58e-02 s=317 t=0.10 p=0.40 stall=3 h=base)
+#112    24.89s best:184341 next:[29787,184340] scheduling_intervals_lns (d=1.18e-02 s=327 t=0.10 p=0.08 stall=0 h=base)
+#113    25.29s best:184303 next:[29787,184302] scheduling_time_window_lns (d=6.81e-02 s=333 t=0.10 p=0.35 stall=2 h=base)
+#Bound  25.47s best:184303 next:[29797,184302] bool_core (num_cores=46 [size:1 mw:10] a=91 d=7 fixed=87/2012 clauses=43'316)
+#114    25.51s best:184139 next:[29797,184138] scheduling_intervals_lns (d=2.31e-02 s=337 t=0.10 p=0.25 stall=2 h=base)
+#115    25.60s best:183582 next:[29797,183581] scheduling_intervals_lns (d=1.86e-02 s=336 t=0.10 p=0.20 stall=1 h=base)
+#116    26.18s best:183560 next:[29797,183559] graph_cst_lns (d=9.54e-02 s=348 t=0.10 p=0.44 stall=8 h=base)
+#117    26.42s best:183552 next:[29797,183551] scheduling_resource_windows_lns (d=1.45e-01 s=352 t=0.10 p=0.41 stall=3 h=base)
+#118    26.44s best:183492 next:[29797,183491] graph_cst_lns (d=1.12e-01 s=350 t=0.10 p=0.45 stall=0 h=base)
+#119    26.71s best:183484 next:[29797,183483] scheduling_resource_windows_lns (d=2.09e-01 s=355 t=0.10 p=0.46 stall=1 h=base)
+#120    27.20s best:183239 next:[29797,183238] graph_dec_lns (d=3.38e-01 s=365 t=0.10 p=0.50 stall=2 h=base)
+#121    27.36s best:183208 next:[29797,183207] scheduling_intervals_lns (d=2.33e-02 s=367 t=0.10 p=0.28 stall=0 h=base)
+#Bound  27.41s best:183208 next:[29807,183207] bool_core (num_cores=47 [size:1 mw:10] a=91 d=7 fixed=88/2031 clauses=46'541)
+#122    27.51s best:183005 next:[29807,183004] graph_dec_lns (d=3.38e-01 s=366 t=0.10 p=0.50 stall=2 h=base) [combined with: scheduling_intervals...]
+#123    27.68s best:182899 next:[29807,182898] scheduling_time_window_lns (d=5.59e-02 s=375 t=0.10 p=0.35 stall=1 h=base)
+#124    27.86s best:182867 next:[29807,182866] scheduling_time_window_lns (d=8.03e-02 s=378 t=0.10 p=0.40 stall=1 h=base)
+#125    27.87s best:182827 next:[29807,182826] graph_arc_lns (d=1.23e-01 s=380 t=0.10 p=0.45 stall=5 h=base)
+#126    27.94s best:182813 next:[29807,182812] scheduling_time_window_lns (d=8.03e-02 s=377 t=0.10 p=0.40 stall=1 h=base) [combined with: graph_arc_lns (d=1.2...]
+#127    27.96s best:182792 next:[29807,182791] graph_arc_lns (d=1.44e-01 s=381 t=0.10 p=0.47 stall=0 h=base)
+#128    27.96s best:182778 next:[29807,182777] graph_arc_lns (d=1.44e-01 s=381 t=0.10 p=0.47 stall=0 h=base) [combined with: scheduling_time_wind...]
+#129    28.30s best:182718 next:[29807,182717] scheduling_intervals_lns (d=2.85e-02 s=386 t=0.10 p=0.32 stall=0 h=base)
+#130    28.30s best:182667 next:[29807,182666] graph_cst_lns (d=8.19e-02 s=388 t=0.10 p=0.43 stall=0 h=base)
+#131    28.32s best:182624 next:[29807,182623] graph_cst_lns (d=9.54e-02 s=389 t=0.10 p=0.44 stall=0 h=base)
+#132    28.44s best:182618 next:[29807,182617] graph_cst_lns (d=1.29e-01 s=391 t=0.10 p=0.47 stall=1 h=base)
+#Bound  28.77s best:182618 next:[29817,182617] bool_core (num_cores=48 [size:1 mw:10] a=91 d=7 fixed=89/2050 clauses=45'499)
+#133    28.83s best:182569 next:[29817,182568] graph_var_lns (d=3.30e-01 s=397 t=0.10 p=0.50 stall=6 h=base)
+#134    29.15s best:182506 next:[29817,182505] graph_cst_lns (d=1.11e-01 s=402 t=0.10 p=0.46 stall=0 h=base)
+#135    29.72s best:182473 next:[29817,182472] graph_arc_lns (d=1.45e-01 s=407 t=0.10 p=0.47 stall=1 h=base)
+#136    29.76s best:182470 next:[29817,182469] scheduling_time_window_lns (d=1.33e-01 s=409 t=0.10 p=0.47 stall=3 h=base) [combined with: graph_arc_lns (d=1.4...]
+#137    29.98s best:182447 next:[29817,182446] scheduling_time_window_lns (d=1.33e-01 s=410 t=0.10 p=0.47 stall=3 h=base)
+#138    30.06s best:182436 next:[29817,182435] scheduling_resource_windows_lns (d=2.09e-01 s=411 t=0.10 p=0.46 stall=2 h=base) [combined with: scheduling_time_wind...]
+#139    30.50s best:181868 next:[29817,181867] scheduling_intervals_lns (d=1.93e-02 s=420 t=0.10 p=0.29 stall=1 h=base)
+#140    30.51s best:181663 next:[29817,181662] graph_cst_lns (d=9.61e-02 s=422 t=0.10 p=0.45 stall=0 h=base)
+#Bound  30.58s best:181663 next:[29827,181662] bool_core (num_cores=49 [size:1 mw:10] a=91 d=7 fixed=90/2069 clauses=47'440)
+#141    30.64s best:181620 next:[29827,181619] graph_cst_lns (d=1.11e-01 s=423 t=0.10 p=0.46 stall=1 h=base) [combined with: graph_cst_lns (d=9.6...]
+#142    30.64s best:181615 next:[29827,181614] rnd_var_lns (d=1.89e-01 s=425 t=0.10 p=0.44 stall=4 h=base)
+#143    31.64s best:181591 next:[29827,181590] rins_lp_lns (d=2.92e-02 s=435 t=0.10 p=0.42 stall=18 h=stalling)
+#144    31.75s best:181577 next:[29827,181576] rins_lp_lns (d=2.55e-02 s=439 t=0.10 p=0.41 stall=0 h=base)
+#Bound  31.95s best:181577 next:[29837,181576] bool_core (num_cores=50 [size:1 mw:10] a=91 d=7 fixed=91/2088 clauses=48'808)
+#145    32.32s best:181544 next:[29837,181543] scheduling_time_window_lns (d=1.13e-01 s=445 t=0.10 p=0.45 stall=1 h=base)
+#146    32.45s best:181537 next:[29837,181536] graph_var_lns (d=2.31e-01 s=449 t=0.10 p=0.46 stall=0 h=base)
+#147    33.14s best:181159 next:[29837,181158] scheduling_intervals_lns (d=1.59e-02 s=459 t=0.10 p=0.29 stall=1 h=base)
+#148    33.18s best:181049 next:[29837,181048] scheduling_resource_windows_lns (d=1.76e-01 s=461 t=0.10 p=0.45 stall=2 h=base)
+#149    34.13s best:180977 next:[29837,180976] graph_var_lns (d=2.76e-01 s=471 t=0.10 p=0.48 stall=1 h=base)
+#150    34.14s best:180960 next:[29837,180959] graph_cst_lns (d=9.73e-02 s=476 t=0.10 p=0.46 stall=3 h=base) [combined with: graph_var_lns (d=2.7...]
+#Bound  34.26s best:180960 next:[29847,180959] bool_core (num_cores=51 [size:1 mw:10] a=91 d=7 fixed=92/2107 clauses=48'461)
+#151    34.61s best:180872 next:[29847,180871] graph_dec_lns (d=3.36e-01 s=481 t=0.10 p=0.50 stall=4 h=base)
+#152    34.83s best:180848 next:[29847,180847] scheduling_time_window_lns (d=1.13e-01 s=484 t=0.10 p=0.46 stall=1 h=base)
+#153    35.11s best:180745 next:[29847,180744] rins_lp_lns (d=2.24e-02 s=486 t=0.10 p=0.41 stall=4 h=base)
+#154    35.67s best:180740 next:[29847,180739] rnd_var_lns (d=2.65e-01 s=492 t=0.10 p=0.48 stall=5 h=base)
+#155    35.70s best:180666 next:[29847,180665] scheduling_intervals_lns (d=1.11e-02 s=494 t=0.10 p=0.27 stall=1 h=base)
+#156    35.71s best:180551 next:[29847,180550] scheduling_intervals_lns (d=1.32e-02 s=495 t=0.10 p=0.30 stall=0 h=base)
+#Bound  35.86s best:180551 next:[29857,180550] bool_core (num_cores=52 [size:1 mw:10] a=91 d=7 fixed=93/2126 clauses=45'607)
+#157    36.00s best:180548 next:[29857,180547] scheduling_intervals_lns (d=1.57e-02 s=500 t=0.10 p=0.32 stall=0 h=base)
+#158    36.20s best:180465 next:[29857,180464] graph_cst_lns (d=1.12e-01 s=501 t=0.10 p=0.47 stall=2 h=base)
+#159    36.20s best:180462 next:[29857,180461] graph_cst_lns (d=1.12e-01 s=501 t=0.10 p=0.47 stall=2 h=base) [combined with: scheduling_intervals...]
+#160    36.67s best:180366 next:[29857,180365] graph_arc_lns (d=1.25e-01 s=509 t=0.10 p=0.46 stall=3 h=base)
+#161    36.77s best:180269 next:[29857,180268] graph_arc_lns (d=1.25e-01 s=517 t=0.10 p=0.46 stall=1 h=base)
+#162    36.84s best:180245 next:[29857,180244] graph_var_lns (d=2.33e-01 s=520 t=0.10 p=0.47 stall=1 h=base)
+#163    36.89s best:180191 next:[29857,180190] scheduling_intervals_lns (d=1.32e-02 s=525 t=0.10 p=0.32 stall=1 h=base)
+#164    37.07s best:180162 next:[29857,180161] graph_arc_lns (d=1.44e-01 s=518 t=0.10 p=0.48 stall=0 h=base) [combined with: scheduling_intervals...]
+#165    37.36s best:180122 next:[29857,180121] scheduling_time_window_lns (d=9.77e-02 s=528 t=0.10 p=0.45 stall=1 h=base)
+#166    37.36s best:180112 next:[29857,180111] scheduling_time_window_lns (d=9.77e-02 s=528 t=0.10 p=0.45 stall=1 h=base) [combined with: scheduling_intervals...]
+#Bound  38.29s best:180112 next:[29867,180111] bool_core (num_cores=53 [size:1 mw:10] a=91 d=7 fixed=94/2145 clauses=53'836)
+#167    39.19s best:180111 next:[29867,180110] rnd_var_lns (d=2.63e-01 s=553 t=0.10 p=0.49 stall=3 h=base)
+#168    39.48s best:180021 next:[29867,180020] scheduling_intervals_lns (d=1.14e-02 s=562 t=0.10 p=0.32 stall=2 h=base)
+#169    39.59s best:180011 next:[29867,180010] scheduling_resource_windows_lns (d=1.50e-01 s=567 t=0.10 p=0.45 stall=6 h=base)
+#Bound  40.09s best:180011 next:[29877,180010] bool_core (num_cores=54 [size:1 mw:10] a=91 d=7 fixed=95/2164 clauses=51'912)
+#170    40.63s best:179999 next:[29877,179998] graph_cst_lns (d=1.26e-01 s=578 t=0.10 p=0.48 stall=6 h=base)
+#171    41.96s best:179968 next:[29877,179967] scheduling_intervals_lns (d=1.54e-02 s=593 t=0.10 p=0.37 stall=3 h=base)
+#Bound  42.21s best:179968 next:[29887,179967] bool_core (num_cores=55 [size:1 mw:10] a=91 d=7 fixed=96/2183 clauses=53'697)
+#172    42.66s best:179960 next:[29887,179959] graph_dec_lns (d=2.47e-01 s=604 t=0.10 p=0.47 stall=4 h=base)
+#173    43.69s best:179875 next:[29887,179874] scheduling_intervals_lns (d=1.15e-02 s=626 t=0.10 p=0.35 stall=1 h=base)
+#174    43.91s best:179815 next:[29887,179814] scheduling_resource_windows_lns (d=2.00e-01 s=629 t=0.10 p=0.48 stall=5 h=base)
+#Bound  44.19s best:179815 next:[29897,179814] bool_core (num_cores=56 [size:1 mw:10] a=91 d=7 fixed=97/2202 clauses=55'397)
+#175    44.52s best:179808 next:[29897,179807] scheduling_resource_windows_lns (d=2.29e-01 s=637 t=0.10 p=0.49 stall=0 h=base)
+#176    44.74s best:179784 next:[29897,179783] scheduling_time_window_lns (d=8.47e-02 s=643 t=0.10 p=0.44 stall=5 h=base)
+#177    45.69s best:179777 next:[29897,179776] graph_dec_lns (d=2.49e-01 s=660 t=0.10 p=0.48 stall=3 h=base)
+#178    45.96s best:179774 next:[29897,179773] graph_dec_lns (d=3.29e-01 s=662 t=0.10 p=0.50 stall=1 h=base)
+#179    46.11s best:179770 next:[29897,179769] graph_dec_lns (d=3.29e-01 s=663 t=0.10 p=0.50 stall=1 h=base)
+#180    46.72s best:179764 next:[29897,179763] rnd_var_lns (d=3.51e-01 s=670 t=0.10 p=0.51 stall=3 h=base)
+#181    46.89s best:179340 next:[29897,179339] scheduling_intervals_lns (d=1.52e-02 s=677 t=0.10 p=0.39 stall=5 h=base)
+#182    46.94s best:179310 next:[29897,179309] scheduling_resource_windows_lns (d=1.75e-01 s=679 t=0.10 p=0.47 stall=1 h=base)
+#183    47.54s best:179305 next:[29897,179304] scheduling_resource_windows_lns (d=2.28e-01 s=690 t=0.10 p=0.49 stall=0 h=base)
+#Bound  47.89s best:179305 next:[29907,179304] bool_core (num_cores=57 [size:1 mw:10] a=91 d=7 fixed=98/2221 clauses=54'177)
+#184    48.07s best:179287 next:[29907,179286] scheduling_intervals_lns (d=1.52e-02 s=697 t=0.10 p=0.40 stall=0 h=base)
+#185    48.44s best:179263 next:[29907,179262] graph_var_lns (d=2.75e-01 s=703 t=0.10 p=0.49 stall=12 h=stalling)
+#186    50.56s best:179223 next:[29907,179222] scheduling_intervals_lns (d=1.72e-02 s=733 t=0.10 p=0.42 stall=3 h=base)
+#Bound  51.43s best:179223 next:[29917,179222] bool_core (num_cores=58 [size:1 mw:10] a=91 d=7 fixed=99/2240 clauses=54'557)
+#Bound  54.71s best:179223 next:[29927,179222] bool_core (num_cores=59 [size:1 mw:10] a=91 d=7 fixed=100/2259 clauses=59'095)
+#Bound  58.84s best:179223 next:[29937,179222] bool_core (num_cores=60 [size:1 mw:10] a=91 d=7 fixed=101/2278 clauses=53'520)
+#187    60.27s best:179220 next:[29937,179219] scheduling_intervals_lns (d=1.19e-02 s=866 t=0.10 p=0.41 stall=10 h=base)
+#188    60.37s best:179204 next:[29937,179203] scheduling_resource_windows_lns (d=1.98e-01 s=868 t=0.10 p=0.48 stall=10 h=base)
+#189    62.72s best:179045 next:[29937,179044] scheduling_intervals_lns (d=1.50e-02 s=905 t=0.10 p=0.43 stall=5 h=base)
+#190    62.93s best:179011 next:[29937,179010] scheduling_intervals_lns (d=1.67e-02 s=906 t=0.10 p=0.44 stall=0 h=base)
+#Bound  63.15s best:179011 next:[29947,179010] bool_core (num_cores=61 [size:1 mw:10] a=91 d=7 fixed=102/2297 clauses=58'046)
+#191    64.58s best:178993 next:[29947,178992] scheduling_time_window_lns (d=1.09e-01 s=937 t=0.10 p=0.48 stall=23 h=stalling)
+#192    64.81s best:178977 next:[29947,178976] scheduling_time_window_lns (d=1.09e-01 s=936 t=0.10 p=0.48 stall=23 h=base)
+#193    65.97s best:178949 next:[29947,178948] graph_cst_lns (d=9.04e-02 s=951 t=0.10 p=0.47 stall=36 h=stalling)
+#194    66.11s best:178915 next:[29947,178914] graph_cst_lns (d=9.97e-02 s=953 t=0.10 p=0.48 stall=0 h=base)
+#195    66.26s best:178876 next:[29947,178875] graph_cst_lns (d=9.97e-02 s=952 t=0.10 p=0.48 stall=0 h=base)
+#196    66.26s best:178842 next:[29947,178841] graph_cst_lns (d=9.97e-02 s=952 t=0.10 p=0.48 stall=0 h=base) [combined with: graph_cst_lns (d=9.9...]
+#Bound  66.62s best:178842 next:[29957,178841] bool_core (num_cores=62 [size:1 mw:10] a=91 d=7 fixed=103/2316 clauses=60'822)
+#197    66.84s best:178789 next:[29957,178788] scheduling_time_window_lns (d=1.09e-01 s=966 t=0.10 p=0.48 stall=0 h=base)
+#198    67.13s best:178767 next:[29957,178766] scheduling_resource_windows_lns (d=1.58e-01 s=972 t=0.10 p=0.47 stall=4 h=base)
+#199    67.20s best:178705 next:[29957,178704] scheduling_intervals_lns (d=1.35e-02 s=976 t=0.10 p=0.43 stall=3 h=base)
+#200    67.95s best:178690 next:[29957,178689] scheduling_intervals_lns (d=1.50e-02 s=982 t=0.10 p=0.43 stall=0 h=base)
+#201    69.38s best:178673 next:[29957,178672] scheduling_resource_windows_lns (d=1.98e-01 s=1010 t=0.10 p=0.49 stall=2 h=base)
+#202    69.81s best:178669 next:[29957,178668] scheduling_time_window_lns (d=1.21e-01 s=1017 t=0.10 p=0.49 stall=4 h=base)
+#203    70.64s best:178667 next:[29957,178666] rins_lp_lns (d=3.04e-02 s=1026 t=0.10 p=0.47 stall=46 h=base)
+#Bound  71.38s best:178667 next:[29967,178666] bool_core (num_cores=63 [size:1 mw:10] a=91 d=7 fixed=104/2335 clauses=58'898)
+#Bound  76.42s best:178667 next:[29977,178666] bool_core (num_cores=64 [size:1 mw:10] a=91 d=7 fixed=105/2354 clauses=64'233)
+#204    78.84s best:178652 next:[29977,178651] graph_arc_lns (d=1.26e-01 s=1153 t=0.10 p=0.48 stall=55 h=stalling)
+#Bound  81.01s best:178652 next:[29987,178651] bool_core (num_cores=65 [size:1 mw:10] a=91 d=7 fixed=106/2373 clauses=64'327)
+#205    85.06s best:178626 next:[29987,178625] rnd_var_lns (d=2.37e-01 s=1249 t=0.10 p=0.49 stall=33 h=stalling)
+#Bound  86.46s best:178626 next:[29997,178625] bool_core (num_cores=66 [size:1 mw:10] a=91 d=7 fixed=108/2392 clauses=65'707)
+#206    86.50s best:178618 next:[29997,178617] graph_cst_lns (d=1.19e-01 s=1268 t=0.10 p=0.49 stall=32 h=base)
+#Bound  91.28s best:178618 next:[30007,178617] bool_core (num_cores=67 [size:1 mw:10] a=91 d=7 fixed=109/2411 clauses=70'136)
+#Bound  96.40s best:178618 next:[30017,178617] bool_core (num_cores=68 [size:1 mw:10] a=91 d=7 fixed=110/2430 clauses=73'014)
+#207   102.36s best:178594 next:[30017,178593] scheduling_time_window_lns (d=1.18e-01 s=1494 t=0.10 p=0.49 stall=35 h=base)
+#Bound 102.86s best:178594 next:[30027,178593] bool_core (num_cores=69 [size:1 mw:10] a=91 d=7 fixed=111/2449 clauses=69'061)
+#208   103.03s best:178591 next:[30027,178590] scheduling_resource_windows_lns (d=2.23e-01 s=1504 t=0.10 p=0.50 stall=33 h=base)
+#209   110.56s best:178588 next:[30027,178587] scheduling_intervals_lns (d=1.64e-02 s=1620 t=0.10 p=0.47 stall=37 h=base)
+#Bound 110.83s best:178588 next:[30037,178587] bool_core (num_cores=70 [size:1 mw:10] a=91 d=7 fixed=112/2468 clauses=72'322)
+#Bound 111.30s best:178588 next:[30046,178587] bool_core (num_cores=71 [size:6 mw:9 d:3] a=86 d=7 fixed=112/2581 clauses=69'039)
+#Bound 111.30s best:178588 next:[30055,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=113/2592 clauses=69'085)
+#Bound 111.30s best:178588 next:[30064,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=114/2603 clauses=69'128)
+#Bound 111.31s best:178588 next:[30073,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=115/2614 clauses=69'174)
+#Bound 111.31s best:178588 next:[30082,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=116/2625 clauses=69'222)
+#Bound 111.31s best:178588 next:[30091,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=117/2636 clauses=69'275)
+#Bound 111.32s best:178588 next:[30100,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=118/2647 clauses=69'331)
+#Bound 111.32s best:178588 next:[30109,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=119/2658 clauses=69'394)
+#Bound 111.32s best:178588 next:[30118,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=120/2669 clauses=69'462)
+#Bound 111.32s best:178588 next:[30127,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=121/2680 clauses=69'536)
+#Bound 111.33s best:178588 next:[30136,178587] bool_core (num_cores=71 [cover] a=86 d=7 fixed=122/2691 clauses=69'617)
+#210   111.41s best:178570 next:[30136,178569] scheduling_time_window_lns (d=9.87e-02 s=1632 t=0.10 p=0.48 stall=9 h=base)
+#Bound 111.53s best:178570 next:[30145,178569] bool_core (num_cores=72 [size:6 mw:9 d:3] a=81 d=7 fixed=122/2706 clauses=69'901)
+#Bound 111.54s best:178570 next:[30154,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=123/2717 clauses=70'102)
+#Bound 111.55s best:178570 next:[30163,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=124/2728 clauses=70'366)
+#Bound 111.56s best:178570 next:[30172,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=125/2739 clauses=70'512)
+#Bound 111.57s best:178570 next:[30181,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=126/2750 clauses=70'766)
+#Bound 111.59s best:178570 next:[30190,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=127/2761 clauses=71'054)
+#Bound 111.59s best:178570 next:[30199,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=128/2772 clauses=71'203)
+#Bound 111.60s best:178570 next:[30208,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=129/2783 clauses=71'361)
+#Bound 111.61s best:178570 next:[30217,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=130/2794 clauses=71'517)
+#Bound 111.61s best:178570 next:[30226,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=131/2805 clauses=71'675)
+#Bound 111.62s best:178570 next:[30235,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=132/2816 clauses=71'855)
+#Bound 111.63s best:178570 next:[30244,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=133/2827 clauses=72'047)
+#Bound 111.64s best:178570 next:[30253,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=134/2838 clauses=72'296)
+#Bound 111.65s best:178570 next:[30262,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=135/2849 clauses=72'604)
+#Bound 111.67s best:178570 next:[30271,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=136/2860 clauses=72'899)
+#Bound 111.67s best:178570 next:[30280,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=137/2871 clauses=73'092)
+#Bound 111.68s best:178570 next:[30289,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=138/2882 clauses=73'367)
+#Bound 111.69s best:178570 next:[30298,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=139/2893 clauses=73'574)
+#Bound 111.70s best:178570 next:[30307,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=140/2904 clauses=73'795)
+#Bound 111.71s best:178570 next:[30316,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=141/2915 clauses=74'051)
+#Bound 111.72s best:178570 next:[30325,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=142/2926 clauses=74'331)
+#Bound 111.73s best:178570 next:[30334,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=143/2937 clauses=74'595)
+#Bound 111.74s best:178570 next:[30343,178569] bool_core (num_cores=72 [cover] a=81 d=7 fixed=144/2948 clauses=74'835)
+#Bound 111.85s best:178570 next:[30352,178569] bool_core (num_cores=73 [size:2 mw:9 d:4] a=80 d=7 fixed=144/2959 clauses=75'452)
+#Bound 111.85s best:178570 next:[30361,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=145/2982 clauses=75'657)
+#Bound 111.86s best:178570 next:[30370,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=146/3005 clauses=75'894)
+#Bound 111.87s best:178570 next:[30379,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=147/3028 clauses=76'147)
+#Bound 111.87s best:178570 next:[30388,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=148/3051 clauses=76'409)
+#Bound 111.88s best:178570 next:[30397,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=149/3074 clauses=76'667)
+#Bound 111.88s best:178570 next:[30406,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=150/3097 clauses=76'923)
+#Bound 111.89s best:178570 next:[30415,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=151/3120 clauses=77'189)
+#Bound 111.89s best:178570 next:[30424,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=152/3143 clauses=77'463)
+#Bound 111.90s best:178570 next:[30433,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=153/3166 clauses=77'749)
+#Bound 111.90s best:178570 next:[30442,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=154/3189 clauses=78'052)
+#Bound 111.91s best:178570 next:[30451,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=155/3212 clauses=78'389)
+#Bound 111.92s best:178570 next:[30460,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=156/3235 clauses=78'789)
+#Bound 111.96s best:178570 next:[30469,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=157/3258 clauses=79'440)
+#Bound 111.98s best:178570 next:[30478,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=158/3281 clauses=79'977)
+#Bound 112.01s best:178570 next:[30487,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=159/3304 clauses=80'522)
+#Bound 112.06s best:178570 next:[30496,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=160/3327 clauses=81'272)
+#Bound 112.11s best:178570 next:[30505,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=161/3350 clauses=82'062)
+#Bound 112.12s best:178570 next:[30514,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=162/3373 clauses=82'589)
+#Bound 112.14s best:178570 next:[30523,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=163/3396 clauses=83'132)
+#Bound 112.16s best:178570 next:[30532,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=164/3419 clauses=83'694)
+#Bound 112.18s best:178570 next:[30541,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=165/3442 clauses=84'256)
+#Bound 112.20s best:178570 next:[30550,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=166/3465 clauses=84'821)
+#Bound 112.22s best:178570 next:[30559,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=167/3488 clauses=85'409)
+#Bound 112.23s best:178570 next:[30568,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=168/3511 clauses=85'939)
+#Bound 112.25s best:178570 next:[30577,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=169/3534 clauses=86'497)
+#Bound 112.27s best:178570 next:[30586,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=170/3557 clauses=87'127)
+#Bound 112.29s best:178570 next:[30595,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=171/3580 clauses=87'779)
+#Bound 112.31s best:178570 next:[30604,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=172/3603 clauses=88'457)
+#Bound 113.02s best:178570 next:[30811,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=195/4132 clauses=106'880) [skipped_logs=22]
+#Bound 114.01s best:178570 next:[30910,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=206/4385 clauses=108'431) [skipped_logs=10]
+#Bound 114.91s best:178570 next:[30964,178569] bool_core (num_cores=73 [cover] a=80 d=7 fixed=212/4523 clauses=118'688) [skipped_logs=5]
+#Bound 115.95s best:178570 next:[30973,178569] bool_core (num_cores=74 [size:1 mw:9] a=80 d=7 fixed=213/4546 clauses=112'034) [skipped_logs=0]
+#Bound 117.32s best:178570 next:[30982,178569] bool_core (num_cores=75 [size:1 mw:9] a=80 d=7 fixed=214/4569 clauses=112'599)
+#Bound 117.64s best:178570 next:[30991,178569] bool_core (num_cores=76 [size:1 mw:9] a=80 d=7 fixed=215/4592 clauses=112'593) [skipped_logs=0]
+#Bound 118.51s best:178570 next:[31009,178569] bool_core (num_cores=78 [size:1 mw:9] a=80 d=7 fixed=217/4638 clauses=119'451) [skipped_logs=1]
+#Bound 119.83s best:178570 next:[31027,178569] bool_core (num_cores=80 [size:1 mw:9] a=80 d=7 fixed=219/4684 clauses=116'848) [skipped_logs=1]
+#Bound 121.77s best:178570 next:[31036,178569] bool_core (num_cores=81 [size:1 mw:9] a=80 d=7 fixed=220/4707 clauses=120'625)
+#211   121.96s best:178565 next:[31036,178564] scheduling_time_window_lns (d=1.07e-01 s=1777 t=0.10 p=0.49 stall=11 h=stalling) [combined with: scheduling_time_wind...]
+#Bound 122.53s best:178565 next:[31045,178564] bool_core (num_cores=82 [size:1 mw:9] a=80 d=7 fixed=221/4730 clauses=125'468)
+#Bound 123.07s best:178565 next:[31054,178564] bool_core (num_cores=83 [size:1 mw:9] a=80 d=7 fixed=222/4753 clauses=120'292)
+#Bound 123.61s best:178565 next:[31063,178564] bool_core (num_cores=84 [size:1 mw:9] a=80 d=7 fixed=223/4776 clauses=123'978) [skipped_logs=0]
+#212   124.31s best:178540 next:[31072,178539] scheduling_intervals_lns (d=1.51e-02 s=1816 t=0.10 p=0.47 stall=14 h=base)
+#213   124.36s best:178531 next:[31072,178530] graph_arc_lns (d=1.47e-01 s=1820 t=0.10 p=0.50 stall=60 h=base)
+#214   124.91s best:178425 next:[31072,178424] scheduling_time_window_lns (d=1.07e-01 s=1825 t=0.10 p=0.49 stall=13 h=stalling)
+#Bound 124.23s best:178565 next:[31072,178564] bool_core (num_cores=85 [size:1 mw:9] a=80 d=7 fixed=224/4799 clauses=123'342) [skipped_logs=0]
+#Bound 125.93s best:178425 next:[31090,178424] bool_core (num_cores=87 [size:1 mw:9] a=80 d=7 fixed=226/4845 clauses=127'200) [skipped_logs=1]
+#215   126.51s best:178415 next:[31090,178414] scheduling_intervals_lns (d=1.51e-02 s=1845 t=0.10 p=0.47 stall=0 h=base)
+#216   126.96s best:178406 next:[31099,178405] scheduling_time_window_lns (d=1.16e-01 s=1858 t=0.10 p=0.49 stall=2 h=base)
+#Bound 126.63s best:178415 next:[31099,178414] bool_core (num_cores=88 [size:1 mw:9] a=80 d=7 fixed=227/4868 clauses=127'241) [skipped_logs=0]
+#217   127.27s best:178345 next:[31108,178344] scheduling_resource_windows_lns (d=1.74e-01 s=1861 t=0.10 p=0.48 stall=21 h=stalling)
+#Bound 127.86s best:178345 next:[31117,178344] bool_core (num_cores=90 [size:1 mw:9] a=80 d=7 fixed=229/4914 clauses=134'955) [skipped_logs=1]
+#Bound 128.76s best:178345 next:[31126,178344] bool_core (num_cores=91 [size:1 mw:9] a=80 d=7 fixed=230/4937 clauses=129'309) [skipped_logs=0]
+#218   129.28s best:178335 next:[31126,178334] scheduling_intervals_lns (d=1.51e-02 s=1880 t=0.10 p=0.47 stall=0 h=base)
+#219   130.01s best:178333 next:[31126,178332] graph_cst_lns (d=1.08e-01 s=1894 t=0.10 p=0.49 stall=67 h=base)
+#Bound 130.37s best:178333 next:[31135,178332] bool_core (num_cores=92 [size:1 mw:9] a=80 d=7 fixed=231/4960 clauses=130'630)
+#220   130.44s best:178328 next:[31135,178327] scheduling_resource_windows_lns (d=1.47e-01 s=1900 t=0.10 p=0.48 stall=0 h=base)
+#221   130.88s best:178325 next:[31135,178324] graph_cst_lns (d=1.01e-01 s=1908 t=0.10 p=0.49 stall=0 h=base)
+#Bound 131.40s best:178325 next:[31144,178324] bool_core (num_cores=93 [size:1 mw:9] a=80 d=7 fixed=232/4983 clauses=136'611)
+#Bound 132.27s best:178325 next:[31153,178324] bool_core (num_cores=94 [size:1 mw:9] a=80 d=7 fixed=233/5006 clauses=133'368)
+#222   132.56s best:178314 next:[31153,178313] scheduling_resource_windows_lns (d=1.47e-01 s=1933 t=0.10 p=0.48 stall=1 h=base)
+#223   132.74s best:178301 next:[31153,178300] scheduling_intervals_lns (d=1.51e-02 s=1935 t=0.10 p=0.47 stall=4 h=base)
+#224   132.74s best:178290 next:[31153,178289] scheduling_intervals_lns (d=1.51e-02 s=1935 t=0.10 p=0.47 stall=4 h=base) [combined with: scheduling_resource_...]
+#225   132.92s best:178283 next:[31153,178282] scheduling_resource_windows_lns (d=1.74e-01 s=1943 t=0.10 p=0.49 stall=0 h=base)
+#Bound 133.97s best:178283 next:[31162,178282] bool_core (num_cores=95 [size:1 mw:9] a=80 d=7 fixed=234/5029 clauses=134'814)
+#226   134.46s best:178282 next:[31162,178281] rnd_var_lns (d=2.90e-01 s=1970 t=0.10 p=0.50 stall=47 h=base)
+#227   134.46s best:178279 next:[31162,178278] rnd_var_lns (d=2.90e-01 s=1970 t=0.10 p=0.50 stall=47 h=base) [combined with: scheduling_intervals...]
+#Bound 134.82s best:178279 next:[31171,178278] bool_core (num_cores=96 [size:1 mw:9] a=80 d=7 fixed=235/5052 clauses=133'833)
+#Bound 135.75s best:178279 next:[31180,178278] bool_core (num_cores=97 [size:1 mw:9] a=80 d=7 fixed=236/5075 clauses=139'077)
+#Bound 138.08s best:178279 next:[31189,178278] bool_core (num_cores=98 [size:2 mw:9 d:8] a=80 d=8 fixed=236/5098 clauses=137'524)
+#228   138.30s best:178265 next:[31189,178264] graph_dec_lns (d=3.13e-01 s=2020 t=0.10 p=0.50 stall=100 h=base)
+#Bound 139.34s best:178265 next:[31198,178264] bool_core (num_cores=99 [size:1 mw:9] a=80 d=8 fixed=237/5141 clauses=145'190)
+#Bound 141.28s best:178265 next:[31207,178264] bool_core (num_cores=100 [size:1 mw:9] a=80 d=8 fixed=238/5184 clauses=142'845)
+#Bound 143.25s best:178265 next:[31216,178264] bool_core (num_cores=101 [size:1 mw:9] a=80 d=8 fixed=239/5226 clauses=153'898)
+#229   145.39s best:178263 next:[31216,178262] graph_arc_lns (d=1.10e-01 s=2131 t=0.10 p=0.49 stall=19 h=stalling)
+#Bound 145.58s best:178263 next:[31225,178262] bool_core (num_cores=102 [size:1 mw:9] a=80 d=8 fixed=240/5269 clauses=152'729)
+#Bound 147.31s best:178263 next:[31234,178262] bool_core (num_cores=103 [size:1 mw:9] a=80 d=8 fixed=241/5312 clauses=152'079)
+#230   149.18s best:178224 next:[31234,178223] scheduling_intervals_lns (d=1.61e-02 s=2178 t=0.10 p=0.47 stall=22 h=base)
+#Bound 149.88s best:178224 next:[31243,178223] bool_core (num_cores=104 [size:1 mw:9] a=80 d=8 fixed=242/5355 clauses=160'364)
+#231   150.03s best:178223 next:[31243,178222] scheduling_intervals_lns (d=1.50e-02 s=2192 t=0.10 p=0.47 stall=0 h=base)
+#232   150.58s best:178215 next:[31243,178214] scheduling_intervals_lns (d=1.61e-02 s=2195 t=0.10 p=0.48 stall=0 h=base)
+#233   151.39s best:178188 next:[31243,178187] scheduling_resource_windows_lns (d=1.73e-01 s=2210 t=0.10 p=0.49 stall=19 h=base)
+#234   151.66s best:178174 next:[31243,178173] scheduling_intervals_lns (d=1.40e-02 s=2216 t=0.10 p=0.47 stall=1 h=base)
+#Bound 152.56s best:178174 next:[31252,178173] bool_core (num_cores=105 [size:1 mw:9] a=80 d=8 fixed=243/5398 clauses=159'385)
+#235   153.78s best:178168 next:[31252,178167] scheduling_intervals_lns (d=1.40e-02 s=2252 t=0.10 p=0.47 stall=3 h=base)
+#Bound 154.06s best:178168 next:[31261,178167] bool_core (num_cores=106 [size:1 mw:9] a=80 d=8 fixed=244/5441 clauses=159'985)
+#236   154.38s best:178166 next:[31261,178165] scheduling_intervals_lns (d=1.61e-02 s=2258 t=0.10 p=0.48 stall=1 h=base)
+#Bound 155.93s best:178166 next:[31270,178165] bool_core (num_cores=107 [size:1 mw:9] a=80 d=8 fixed=245/5484 clauses=166'386)
+#Bound 158.53s best:178166 next:[31279,178165] bool_core (num_cores=108 [size:1 mw:9] a=80 d=8 fixed=246/5527 clauses=167'918)
+#237   158.63s best:178158 next:[31279,178157] scheduling_intervals_lns (d=1.50e-02 s=2319 t=0.10 p=0.47 stall=3 h=base)
+#238   160.78s best:178137 next:[31279,178136] scheduling_intervals_lns (d=1.61e-02 s=2355 t=0.10 p=0.48 stall=4 h=base)
+#Bound 162.05s best:178137 next:[31288,178136] bool_core (num_cores=109 [size:1 mw:9] a=80 d=8 fixed=247/5570 clauses=167'892)
+#Bound 164.56s best:178137 next:[31297,178136] bool_core (num_cores=110 [size:1 mw:9] a=80 d=8 fixed=248/5613 clauses=174'392)
+#Bound 167.67s best:178137 next:[31306,178136] bool_core (num_cores=111 [size:1 mw:9] a=80 d=8 fixed=249/5656 clauses=180'751)
+#Bound 170.70s best:178137 next:[31315,178136] bool_core (num_cores=112 [size:1 mw:9] a=80 d=8 fixed=250/5699 clauses=179'749)
+#239   171.80s best:178133 next:[31315,178132] scheduling_intervals_lns (d=1.40e-02 s=2525 t=0.10 p=0.47 stall=13 h=stalling)
+#Bound 172.07s best:178133 next:[31324,178132] bool_core (num_cores=113 [size:1 mw:9] a=80 d=8 fixed=251/5742 clauses=180'706)
+#240   173.28s best:178129 next:[31324,178128] scheduling_time_window_lns (d=9.91e-02 s=2547 t=0.10 p=0.49 stall=48 h=stalling)
+#Bound 174.09s best:178129 next:[31333,178128] bool_core (num_cores=114 [size:1 mw:9] a=80 d=8 fixed=252/5785 clauses=185'646)
+#Bound 175.37s best:178129 next:[31342,178128] bool_core (num_cores=115 [size:1 mw:9] a=80 d=8 fixed=253/5828 clauses=186'789)
+#241   175.61s best:178120 next:[31342,178119] scheduling_resource_windows_lns (d=2.01e-01 s=2569 t=0.10 p=0.49 stall=25 h=stalling)
+#Bound 177.56s best:178120 next:[31351,178119] bool_core (num_cores=116 [size:1 mw:9] a=80 d=8 fixed=254/5871 clauses=191'779)
+#Bound 181.32s best:178120 next:[31360,178119] bool_core (num_cores=117 [size:1 mw:9] a=80 d=8 fixed=255/5914 clauses=188'501)
+#242   184.66s best:178109 next:[31360,178108] scheduling_time_window_lns (d=1.14e-01 s=2708 t=0.10 p=0.50 stall=11 h=base)
+#Bound 185.44s best:178109 next:[31369,178108] bool_core (num_cores=118 [size:1 mw:9] a=80 d=8 fixed=256/5957 clauses=193'617)
+#Bound 191.39s best:178109 next:[31378,178108] bool_core (num_cores=119 [size:2 mw:9 d:9] a=79 d=9 fixed=256/6000 clauses=198'387)
+#Bound 194.58s best:178109 next:[31387,178108] bool_core (num_cores=120 [size:1 mw:9] a=79 d=9 fixed=257/6045 clauses=201'079)
+#243   197.25s best:178094 next:[31387,178093] scheduling_intervals_lns (d=1.61e-02 s=2866 t=0.10 p=0.48 stall=25 h=base)
+#Bound 200.75s best:178094 next:[31396,178093] bool_core (num_cores=121 [size:1 mw:9] a=79 d=9 fixed=258/6090 clauses=202'727)
+#Bound 205.53s best:178094 next:[31405,178093] bool_core (num_cores=122 [size:1 mw:9] a=79 d=9 fixed=259/6135 clauses=210'466)
+#Bound 209.19s best:178094 next:[31414,178093] bool_core (num_cores=123 [size:1 mw:9] a=79 d=9 fixed=260/6180 clauses=215'886)
+#Bound 211.87s best:178094 next:[31423,178093] bool_core (num_cores=124 [size:1 mw:9] a=79 d=9 fixed=261/6225 clauses=217'359)
+#Bound 217.47s best:178094 next:[31432,178093] bool_core (num_cores=125 [size:1 mw:9] a=79 d=9 fixed=262/6270 clauses=218'563)
+#Bound 223.26s best:178094 next:[31441,178093] bool_core (num_cores=126 [size:1 mw:9] a=79 d=9 fixed=263/6315 clauses=224'074)
+#244   225.24s best:178068 next:[31441,178067] scheduling_precedences_lns (d=5.61e-03 s=3290 t=0.10 p=0.43 stall=93 h=base)
+#245   225.29s best:178052 next:[31441,178051] scheduling_intervals_lns (d=1.34e-02 s=3291 t=0.10 p=0.48 stall=33 h=stalling)
+#Bound 227.96s best:178052 next:[31450,178051] bool_core (num_cores=127 [size:1 mw:9] a=79 d=9 fixed=264/6360 clauses=226'573)
+#Bound 234.49s best:178052 next:[31459,178051] bool_core (num_cores=128 [size:1 mw:9] a=79 d=9 fixed=265/6405 clauses=229'265)
+#Bound 239.70s best:178052 next:[31468,178051] bool_core (num_cores=129 [size:1 mw:9] a=79 d=9 fixed=266/6450 clauses=235'849)
+#Bound 244.93s best:178052 next:[31477,178051] bool_core (num_cores=130 [size:1 mw:9] a=79 d=9 fixed=267/6495 clauses=237'809)
+#Bound 248.43s best:178052 next:[31486,178051] bool_core (num_cores=131 [size:1 mw:9] a=79 d=9 fixed=281/6540 clauses=241'920)
+#Bound 251.70s best:178052 next:[31495,178051] bool_core (num_cores=132 [size:1 mw:9] a=79 d=9 fixed=282/6585 clauses=241'086)
+#Bound 254.05s best:178052 next:[31504,178051] bool_core (num_cores=133 [size:1 mw:9] a=79 d=9 fixed=283/6630 clauses=242'491)
+#Bound 257.09s best:178052 next:[31513,178051] bool_core (num_cores=134 [size:1 mw:9] a=79 d=9 fixed=284/6675 clauses=251'544)
+#246   259.46s best:178044 next:[31513,178043] scheduling_intervals_lns (d=1.59e-02 s=3762 t=0.10 p=0.49 stall=40 h=base)
+#Bound 260.16s best:178044 next:[31522,178043] bool_core (num_cores=135 [size:1 mw:9] a=79 d=9 fixed=285/6720 clauses=254'236)
+#247   260.54s best:178036 next:[31522,178035] scheduling_resource_windows_lns (d=1.74e-01 s=3778 t=0.10 p=0.49 stall=86 h=base)
+#Bound 262.48s best:178036 next:[31531,178035] bool_core (num_cores=136 [size:1 mw:9] a=79 d=9 fixed=286/6765 clauses=254'647)
+#Bound 265.70s best:178036 next:[31540,178035] bool_core (num_cores=137 [size:1 mw:9] a=79 d=9 fixed=287/6810 clauses=256'598)
+#Bound 267.99s best:178036 next:[31549,178035] bool_core (num_cores=138 [size:1 mw:9] a=79 d=9 fixed=288/6855 clauses=267'749)
+#248   270.83s best:177909 next:[31549,177908] scheduling_intervals_lns (d=1.59e-02 s=3925 t=0.10 p=0.49 stall=14 h=stalling)
+#Bound 271.48s best:177909 next:[31558,177908] bool_core (num_cores=139 [size:1 mw:9] a=79 d=9 fixed=289/6900 clauses=269'514)
+#249   274.15s best:177899 next:[31558,177898] scheduling_intervals_lns (d=1.59e-02 s=3977 t=0.10 p=0.49 stall=2 h=base)
+#Bound 275.26s best:177899 next:[31567,177898] bool_core (num_cores=140 [size:1 mw:9] a=79 d=9 fixed=290/6945 clauses=272'330)
+#Bound 278.98s best:177899 next:[31576,177898] bool_core (num_cores=141 [size:1 mw:9] a=79 d=9 fixed=291/6990 clauses=275'113)
+#250   286.37s best:177878 next:[31576,177877] scheduling_intervals_lns (d=1.58e-02 s=4137 t=0.10 p=0.49 stall=16 h=stalling)
+#251   286.72s best:177870 next:[31576,177869] rins_lp_lns (d=2.32e-02 s=4144 t=0.11 p=0.49 stall=313 h=base)
+#Bound 287.28s best:177870 next:[31585,177869] bool_core (num_cores=142 [size:1 mw:9] a=79 d=9 fixed=292/7035 clauses=279'196)
+#252   287.81s best:177865 next:[31585,177864] graph_dec_lns (d=3.07e-01 s=4160 t=0.11 p=0.50 stall=87 h=base)
+#253   288.21s best:177853 next:[31585,177852] scheduling_resource_windows_lns (d=1.73e-01 s=4164 t=0.10 p=0.49 stall=25 h=base)
+#Bound 295.57s best:177853 next:[31594,177852] bool_core (num_cores=143 [size:1 mw:9] a=79 d=9 fixed=293/7080 clauses=277'994)
+
+Task timing                                  n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+                             'core':         1 [   5.00m,    5.00m]    5.00m   0.00ns    5.00m         2 [397.37us,   11.54m]    5.77m    5.77m   11.54m
+                       'default_lp':         1 [   5.00m,    5.00m]    5.00m   0.00ns    5.00m         2 [397.50us,    2.53m]    1.27m    1.27m    2.53m
+                 'feasibility_pump':         1 [  2.55ms,   2.55ms]   2.55ms   0.00ns   2.55ms         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+                            'fixed':         1 [   5.00m,    5.00m]    5.00m   0.00ns    5.00m         2 [439.87us,    1.77m]   52.99s   52.99s    1.77m
+                               'fj':         1 [ 26.32ms,  26.32ms]  26.32ms   0.00ns  26.32ms         1 [101.76ms, 101.76ms] 101.76ms   0.00ns 101.76ms
+                  'fs_random_no_lp':         1 [  8.10ms,   8.10ms]   8.10ms   0.00ns   8.10ms         1 [488.69us, 488.69us] 488.69us   0.00ns 488.69us
+                    'graph_arc_lns':       386 [  1.48ms, 810.52ms] 144.58ms 121.71ms   55.81s       386 [ 16.93us, 110.48ms]  60.36ms  47.51ms   23.30s
+                    'graph_cst_lns':       443 [  1.39ms, 448.92ms] 126.15ms  95.16ms   55.88s       443 [ 19.12us, 110.46ms]  61.92ms  46.07ms   27.43s
+                    'graph_dec_lns':       312 [  1.45ms, 562.17ms] 178.82ms 153.84ms   55.79s       312 [  5.11us, 106.42ms]  57.55ms  47.26ms   17.96s
+                    'graph_var_lns':       302 [  1.55ms, 744.93ms] 185.55ms 158.42ms   56.04s       302 [ 11.24us, 108.33ms]  58.59ms  47.50ms   17.69s
+                               'ls':       557 [  4.54ms,  25.49ms]  14.10ms   2.01ms    7.85s       557 [ 35.53ms, 130.54ms] 106.68ms   6.71ms   59.42s
+                       'max_lp_sym':         1 [   5.00m,    5.00m]    5.00m   0.00ns    5.00m         2 [873.32us,    2.11m]    1.06m    1.06m    2.11m
+                            'no_lp':         1 [   5.00m,    5.00m]    5.00m   0.00ns    5.00m         2 [397.50us,    3.10m]    1.55m    1.55m    3.10m
+                    'quick_restart':         1 [   5.00m,    5.00m]    5.00m   0.00ns    5.00m         2 [397.50us,   18.88s]    9.44s    9.44s   18.88s
+                        'rins/rens':       557 [159.89us, 706.61ms]  56.19ms  54.52ms   31.30s       431 [137.19us, 112.69ms]  69.01ms  40.99ms   29.74s
+                      'rnd_cst_lns':       360 [ 95.76us, 670.67ms] 156.56ms 181.51ms   56.36s       319 [  2.07us, 110.56ms]  52.96ms  52.01ms   16.90s
+                      'rnd_var_lns':       291 [  1.91ms, 600.80ms] 193.62ms 146.52ms   56.34s       291 [ 19.42us, 106.25ms]  61.94ms  44.44ms   18.02s
+         'scheduling_intervals_lns':       370 [  6.10ms, 775.99ms] 150.70ms 117.58ms   55.76s       370 [ 73.62us, 100.29ms]  60.69ms  44.97ms   22.45s
+       'scheduling_precedences_lns':       127 [  6.72ms,    1.06s] 446.84ms 340.30ms   56.75s       127 [ 74.17us, 102.13ms]  63.00ms  47.00ms    8.00s
+  'scheduling_resource_windows_lns':       306 [  3.83ms, 435.00ms] 182.54ms 119.09ms   55.86s       306 [580.00ns, 102.18ms]  63.26ms  41.73ms   19.36s
+       'scheduling_time_window_lns':       315 [  3.30ms, 556.31ms] 177.74ms 132.87ms   55.99s       315 [580.00ns, 104.39ms]  60.24ms  45.44ms   18.98s
+
+Search stats           Bools  Conflicts   Branches  Restarts  BacktrackToRoot  Backtrack     BoolPropag  IntegerPropag
+             'core':   7'125  1'099'089  2'538'525     6'650          274'712  1'782'534  1'364'842'243     76'268'075
+       'default_lp':  35'456    562'374  1'976'898        43           48'550  1'599'534  1'197'827'291    159'936'836
+            'fixed':   1'766    699'645    772'822         0            2'149    693'511    220'556'814    155'198'329
+  'fs_random_no_lp':     496          0      1'052         0              978        978          2'395            211
+       'max_lp_sym':  26'038    506'705  1'781'932        86           43'598  1'536'155  1'038'253'072     80'955'740
+            'no_lp':  16'033    872'037  1'022'132        32           10'584    909'180  1'312'035'217    281'905'556
+    'quick_restart':   4'730     72'467  1'255'035     6'982           61'865    308'548     60'794'902     50'471'990
+
+SAT formula           Fixed  Equiv   Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+             'core':    293      0   7'125    6'832         23'900           273'424             9'597
+       'default_lp':      7      0  35'456   35'449         73'224             2'456            20'315
+            'fixed':      0      0   1'766    1'766          4'336               104            14'042
+  'fs_random_no_lp':      0      0     496      496              8                98                 0
+       'max_lp_sym':      0      0  26'038   26'038         51'348               232            16'776
+            'no_lp':      0      0  16'033   16'033         46'338             4'460            18'115
+    'quick_restart':      0      0   4'730    4'730          8'292               161             8'567
+
+SAT stats             ClassicMinim  LitRemoved  LitRemovedBinary   LitLearned  LitForgotten  Subsumed
+             'core':       966'204   6'363'674         2'751'835   15'813'203     6'950'550   341'741
+       'default_lp':       335'310   7'695'341            65'613   71'033'081    68'472'819     1'323
+            'fixed':       653'344   6'945'611         1'686'154  102'331'673    70'170'111   206'242
+  'fs_random_no_lp':             0           0                 0            0             0         0
+       'max_lp_sym':       497'595  10'869'104           166'870   61'621'141    59'417'230     1'205
+            'no_lp':       863'604  30'112'465           580'066  126'941'616   124'182'187     1'219
+    'quick_restart':        68'168   2'246'012            13'167    7'032'916     3'894'350    20'949
+
+Vivification          Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+             'core':  238'248    734'040        0     9'736     108'900          58'592      1'173
+       'default_lp':   44'679    146'186        0       262       1'622          91'585          1
+            'fixed':      197        784        0         0           0               0          0
+  'fs_random_no_lp':        0          0        0         0           0               0          0
+       'max_lp_sym':   11'325     57'529        0        38         294           6'566          0
+            'no_lp':    1'637      7'394        0         0           0             134          0
+    'quick_restart':    9'941     46'450        0         3          35             679          0
+
+Clause deletion       at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten   promoted  conflicts
+             'core':  174'578             0          5       325'863      2'272            182     15'878       9'736        1'502    104'221        0           0    411'083  2'528'969  1'099'089
+       'default_lp':        0             0          0         1'291        211              6         32         262            0          0        0           0    537'900  1'625'030    562'374
+            'fixed':        0             0          0       188'388      2'690          6'353     17'854           0            0          0        0           0    470'312  2'509'411    699'645
+  'fs_random_no_lp':        0             0          0             0          0              0          0           0            0          0        0           0          0          0          0
+       'max_lp_sym':        0             0          0         1'123         97              6         82          38            0          0        0           0    488'450  1'588'236    506'705
+            'no_lp':        0             0          0         1'195         80              2         24           0            0          0        0           0    848'259  2'574'971    872'037
+    'quick_restart':        0             0          0        20'213         18          2'091        736           3            0          0        0           0     40'777    145'895     72'467
+
+Lp stats         Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+       'fixed':          1     136'697         15  402'761        0      248
+  'max_lp_sym':          2       6'188      1'010  875'449       16        0
+
+Lp dimension      Final dimension of first component
+       'fixed':   100 rows, 489 columns, 592 entries
+  'max_lp_sym':  107 rows, 372 columns, 1147 entries
+
+Lp debug         CutPropag  CutEqPropag  Adjust  Overflow  Bad  BadScaling
+       'fixed':          0            0     245         0    2           0
+  'max_lp_sym':          0            9       0         0  453           0
+
+Lp pool          Constraints  Updates  Simplif  Merged  Shortened  Split  Strengthened    Cuts/Call
+       'fixed':          120        0        0       0          0      0             0        15/15
+  'max_lp_sym':        1'109       26        0       0          0    209            53  1'010/1'195
+
+Lp Cut           fixed  max_lp_sym
+         CG_FF:      2         179
+          CG_K:      2         160
+         CG_KL:      1          14
+          CG_R:      2         190
+        Clique:      -           1
+      MIR_1_FF:      1          94
+       MIR_1_K:      1          61
+      MIR_1_KL:      1          18
+       MIR_1_R:      1          93
+     MIR_1_RLT:      -           2
+      MIR_2_FF:      1          49
+       MIR_2_K:      1          33
+      MIR_2_KL:      1          12
+       MIR_2_R:      1          49
+       MIR_3_R:      -           2
+       MIR_4_R:      -           3
+  ZERO_HALF_FF:      -          18
+   ZERO_HALF_K:      -          11
+   ZERO_HALF_R:      -          21
+
+LNS stats                             Improv/Calls  Closed  Difficulty  TimeLimit
+                    'graph_arc_lns':        34/386     50%    1.33e-01       0.11
+                    'graph_cst_lns':        28/443     50%    1.07e-01       0.11
+                    'graph_dec_lns':        32/312     50%    3.07e-01       0.11
+                    'graph_var_lns':        21/302     50%    2.53e-01       0.11
+                        'rins/rens':        33/431     49%    2.44e-02       0.11
+                      'rnd_cst_lns':         7/319     50%    1.33e-01       0.11
+                      'rnd_var_lns':        29/291     50%    2.68e-01       0.11
+         'scheduling_intervals_lns':        55/370     48%    1.36e-02       0.10
+       'scheduling_precedences_lns':         3/127     43%    3.97e-03       0.10
+  'scheduling_resource_windows_lns':        42/306     49%    1.54e-01       0.10
+       'scheduling_time_window_lns':        44/315     50%    1.04e-01       0.10
+
+LS stats                                Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+                         'fj_restart':        1                  1        98       133              0          0              0          7'040
+                         'ls_restart':       61                 57     5'245     8'119              0          0              1        447'102
+                'ls_restart_compound':       74                 70         0       714            178         31              0        424'151
+        'ls_restart_compound_perturb':       67                 59         0       674            155         37              0        386'684
+                   'ls_restart_decay':       85                 70     7'283    11'362              0          0              0        618'864
+          'ls_restart_decay_compound':       64                 58         0       707            191         65              0        358'242
+  'ls_restart_decay_compound_perturb':       66                 55         0       669            143         58              0        382'674
+           'ls_restart_decay_perturb':       56                 54     4'825     7'467              0          0              0        410'410
+                 'ls_restart_perturb':       84                 75     7'171    11'179              0          0              0        614'160
+
+Solutions (253)                       Num       Rank
+                       'default_lp':   20     [1,12]
+                    'graph_arc_lns':   50   [43,229]
+                    'graph_cst_lns':   52   [40,221]
+                    'graph_dec_lns':   54   [16,252]
+                    'graph_var_lns':   28   [12,185]
+        'ls_restart_decay_compound':    2    [29,30]
+                            'no_lp':    2      [2,3]
+                    'quick_restart':    2      [0,1]
+                      'rins_lp_lns':   20   [51,251]
+                      'rnd_cst_lns':    6   [38,111]
+                      'rnd_var_lns':   40   [17,227]
+         'scheduling_intervals_lns':  102   [75,250]
+       'scheduling_precedences_lns':    2  [243,244]
+  'scheduling_resource_windows_lns':   60   [14,253]
+       'scheduling_time_window_lns':   66   [13,242]
+
+Objective bounds     Num
+       'bool_core':  289
+  'initial_domain':    1
+
+Solution repositories    Added  Queried  Synchro
+    'alternative_path':    198      746      198
+      'best_solutions':  1'756    3'952    1'251
+   'fj solution hints':      0        0        0
+        'lp solutions':  7'054      557    3'607
+                'pump':      0        0
+
+Clauses shared        #Exported  #Imported  #BinaryRead  #BinaryTotal
+             'core':          0          1            0             0
+       'default_lp':          0          1            0             0
+            'fixed':          1          0            0             0
+  'fs_random_no_lp':          0          0            0             0
+       'max_lp_sym':          0          1            0             0
+            'no_lp':          0          0            0             0
+    'quick_restart':          0          1            0             0
+
+LRAT_status: NA
+CpSolverResponse summary:
+status: FEASIBLE
+objective: 177853
+best_bound: 31594
+integers: 115
+booleans: 496
+conflicts: 0
+branches: 1052
+propagations: 2395
+integer_propagations: 211
+restarts: 0
+lp_iterations: 0
+walltime: 300.032
+usertime: 300.032
+deterministic_time: 1561.15
+gap_integral: 18573
+solution_fingerprint: 0xd3b435ac9ed01b91
+
+1107
+[ppc_intervalles, cpsat] instance1_100_5_0 : statut=FEASIBLE  objectif=177853  borne=31594  gap=82.24%  résolution=300.03s
+    variables=700, contraintes=705
+    machine 1 : 1[0,11] 4[11,21] 14[21,46] 18[46,56] 19[56,70] 20[70,99] 33[99,154] 34[154,171] 35[171,206] 46[206,266] 52[266,324] 56[324,405] 60[405,503] 68[503,584] 75[584,659] 79[659,713] 88[713,775] 87[775,837] 90[837,906] 96[906,974] 99[974,1066]
+    machine 2 : 5[0,15] 9[15,28] 12[28,46] 22[46,57] 23[57,96] 25[96,109] 32[109,151] 38[151,204] 39[204,259] 43[259,287] 47[287,333] 54[333,350] 57[350,396] 59[396,434] 63[434,488] 66[488,522] 69[522,592] 80[592,691] 81[691,775] 85[775,870] 94[870,931] 100[931,1026]
+    machine 3 : 3[0,10] 7[10,28] 17[28,57] 21[57,86] 26[86,121] 28[121,168] 41[168,221] 48[221,301] 51[301,383] 53[383,408] 55[408,488] 67[488,557] 71[557,569] 77[569,651] 82[651,736] 83[736,822] 86[822,902] 97[902,980]
+    machine 4 : 6[0,15] 10[15,34] 13[34,45] 15[45,74] 27[74,106] 36[106,153] 37[153,206] 44[206,242] 50[242,306] 49[306,370] 61[370,419] 62[419,472] 70[472,566] 73[566,643] 76[643,733] 78[733,766] 89[766,865] 93[865,954] 98[954,1034]
+    machine 5 : 2[0,11] 8[11,28] 11[28,51] 16[51,69] 24[69,86] 29[86,124] 31[124,139] 30[139,154] 40[154,211] 42[211,259] 45[259,303] 58[303,387] 64[387,474] 65[474,572] 72[572,647] 74[647,736] 84[736,805] 91[805,881] 92[881,966] 95[966,1034]
+    valeur de la solution : 177853
+    vérification : OK
+Résultat enregistré dans resultats/ppc_intervalles/instance1_100_5_0.json

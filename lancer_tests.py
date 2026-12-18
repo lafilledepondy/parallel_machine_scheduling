@@ -22,10 +22,10 @@ from pathlib import Path
 MODELS = [
     # ["plne_disjonctif_highs.py"],
     # ["plne_disjonctif_gurobi.py"],
-    ["plne_flot.py"],
-    ["plne_flot.py", "--improved"],
-    # ["ppc_intervalles.py"],
-    ["ppc_affectation_element.py"],
+    #["plne_flot.py"],
+    #["plne_flot.py", "--improved"],
+    ["ppc_intervalles.py"],
+    #["ppc_affectation_element.py"],
 ]
 
 # première ligne du résultat affiché par un modèle : [modèle, solveur] instance : statut=...

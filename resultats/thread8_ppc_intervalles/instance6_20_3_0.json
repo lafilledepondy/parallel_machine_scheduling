@@ -1,0 +1,59 @@
+{
+  "instance": {
+    "nom": "instance6_20_3_0",
+    "fichier": "data/instances/instance6_20_3_0.txt",
+    "n": 20,
+    "m": 3
+  },
+  "modele": "ppc_intervalles",
+  "solveur": "cpsat",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 8
+  },
+  "date": "2026-12-18T11:29:08",
+  "statistiques": {
+    "statut": "FEASIBLE",
+    "objectif": 264504,
+    "borne": 117258,
+    "gap": 55.66872334633881,
+    "temps_resolution": 300.032,
+    "variables": 100,
+    "contraintes": 103
+  },
+  "solution": {
+    "sequences": [
+      [
+        16,
+        12,
+        17,
+        5,
+        1,
+        3
+      ],
+      [
+        8,
+        20,
+        4,
+        7,
+        11,
+        6
+      ],
+      [
+        9,
+        2,
+        19,
+        13,
+        18,
+        10,
+        15,
+        14
+      ]
+    ],
+    "objectif": 264504
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

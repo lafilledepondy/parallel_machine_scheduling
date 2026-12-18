@@ -1,0 +1,89 @@
+{
+  "instance": {
+    "nom": "instance1_50_3_0",
+    "fichier": "data/instances/instance1_50_3_0.txt",
+    "n": 50,
+    "m": 3
+  },
+  "modele": "ppc_intervalles",
+  "solveur": "cpsat",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 4
+  },
+  "date": "2026-12-18T09:53:31",
+  "statistiques": {
+    "statut": "FEASIBLE",
+    "objectif": 90549,
+    "borne": 19561,
+    "gap": 78.39733183138411,
+    "temps_resolution": 300.188,
+    "variables": 250,
+    "contraintes": 253
+  },
+  "solution": {
+    "sequences": [
+      [
+        29,
+        35,
+        50,
+        9,
+        37,
+        43,
+        12,
+        36,
+        39,
+        38,
+        25,
+        6,
+        40,
+        27,
+        20,
+        3,
+        41
+      ],
+      [
+        4,
+        42,
+        5,
+        44,
+        24,
+        23,
+        2,
+        21,
+        8,
+        11,
+        22,
+        26,
+        34,
+        15,
+        32,
+        1,
+        30
+      ],
+      [
+        47,
+        31,
+        33,
+        7,
+        19,
+        48,
+        45,
+        46,
+        49,
+        17,
+        14,
+        13,
+        16,
+        10,
+        18,
+        28
+      ]
+    ],
+    "objectif": 90549
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}
