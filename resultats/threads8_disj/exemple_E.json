@@ -1,0 +1,42 @@
+{
+  "instance": {
+    "nom": "exemple_E",
+    "fichier": "data/exemple_E.txt",
+    "n": 5,
+    "m": 2
+  },
+  "modele": "disj",
+  "solveur": "gurobi",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 8
+  },
+  "date": "2026-12-21T13:32:31",
+  "statistiques": {
+    "statut": "OPTIMAL",
+    "objectif": 111,
+    "borne": 111,
+    "gap": 0.0,
+    "temps_resolution": 0.02,
+    "variables": 35,
+    "contraintes": 50
+  },
+  "solution": {
+    "sequences": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "objectif": 111
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

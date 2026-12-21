@@ -1,0 +1,59 @@
+{
+  "instance": {
+    "nom": "instance6_20_3_0",
+    "fichier": "data/instances/instance6_20_3_0.txt",
+    "n": 20,
+    "m": 3
+  },
+  "modele": "disj",
+  "solveur": "gurobi",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 8
+  },
+  "date": "2026-12-21T13:21:38",
+  "statistiques": {
+    "statut": "FEASIBLE",
+    "objectif": 264483,
+    "borne": 162596.1821086262,
+    "gap": 38.52301202397651,
+    "temps_resolution": 300.02,
+    "variables": 460,
+    "contraintes": 990
+  },
+  "solution": {
+    "sequences": [
+      [
+        9,
+        8,
+        12,
+        19,
+        18,
+        7,
+        15,
+        6
+      ],
+      [
+        16,
+        4,
+        5,
+        11,
+        14
+      ],
+      [
+        2,
+        20,
+        13,
+        17,
+        1,
+        10,
+        3
+      ]
+    ],
+    "objectif": 264483
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}

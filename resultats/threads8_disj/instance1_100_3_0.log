@@ -1,0 +1,91 @@
+Set parameter Username
+Set parameter LicenseID to value 2895783
+Academic license - for non-commercial use only - expires 2027-12-21
+Set parameter TimeLimit to value 300
+Set parameter Threads to value 8
+Set parameter MIPGap to value 0
+Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.5 LTS")
+
+CPU model: Intel(R) Core(TM) i5-4670S CPU @ 3.10GHz, instruction set [SSE2|AVX|AVX2]
+Thread count: 4 physical cores, 4 logical processors, using up to 8 threads
+
+Warning: Thread count (8) is larger than processor count (4)
+         Reduce the value of the Threads parameter to improve performance
+
+
+Non-default parameters:
+TimeLimit  300
+MIPGap  0
+Threads  8
+
+Optimize a model with 24950 rows, 10300 columns and 89500 nonzeros (Min)
+Model fingerprint: 0xaa9082e1
+Model has 100 linear objective coefficients
+Variable types: 100 continuous, 10200 integer (10200 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+03]
+  Objective range  [1e+00, 1e+01]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 2e+03]
+
+Presolve removed 100 rows and 4950 columns
+Presolve time: 0.15s
+Presolved: 24850 rows, 5350 columns, 69600 nonzeros
+Variable types: 100 continuous, 5250 integer (5250 binary)
+
+Root relaxation: objective 2.945400e+04, 200 iterations, 0.04 seconds (0.02 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0 29454.0000    0  200          - 29454.0000      -     -    0s
+     0     0 29454.0000    0  230          - 29454.0000      -     -    3s
+     0     0 29454.0000    0  342          - 29454.0000      -     -    5s
+     0     0 29454.0000    0  465          - 29454.0000      -     -   12s
+     0     0 29454.0000    0  414          - 29454.0000      -     -   14s
+     0     0 29454.0000    0  513          - 29454.0000      -     -   21s
+H    0     0                    305719.00000 29454.0000  90.4%     -   23s
+     0     0 29454.0000    0  755 305719.000 29454.0000  90.4%     -   30s
+     0     0                      305719.000 29454.0000  90.4%     -   40s
+     0     0 29454.0000    0  661 305719.000 29454.0000  90.4%     -   41s
+     0     0 29454.0000    0  583 305719.000 29454.0000  90.4%     -   42s
+     0     0 29454.0000    0  527 305719.000 29454.0000  90.4%     -   45s
+     0     2 29480.0000    0  525 305719.000 29480.0000  90.4%     -   48s
+     1     4 29509.0000    1  762 305719.000 29480.0000  90.4% 16941   52s
+     3     7 29710.0000    2 1205 305719.000 29480.0000  90.4% 18458   71s
+     6    13 29710.0000    3 3028 305719.000 29480.0000  90.4% 22908  121s
+    12    21 31047.7494    4 2659 305719.000 29498.0000  90.4% 26981  151s
+    20    29 32261.7847    5 3597 305719.000 29509.0000  90.3% 25958  195s
+    28    53 32536.6529    6 3081 305719.000 29509.0000  90.3% 22384  238s
+    52    92 32703.8080    7 3695 305719.000 29509.0000  90.3% 14251  259s
+    91   125 33160.7695    9 3685 305719.000 29509.0000  90.3% 10856  272s
+   124   156 35591.0668   12 3489 305719.000 29509.0000  90.3%  9181  281s
+   155   188 37476.3540   13 3394 305719.000 29509.0000  90.3%  8090  287s
+   187   214 37665.8343   15 3417 305719.000 29509.0000  90.3%  7146  293s
+   213   240 37837.5280   16 3356 305719.000 29509.0000  90.3%  6614  299s
+H  224   240                    305714.00000 29509.0000  90.3%  6366  299s
+   239   243 38718.0975   18 3389 305714.000 29509.0000  90.3%  6122  300s
+
+Cutting planes:
+  Gomory: 1
+  Implied bound: 402
+  MIR: 561
+  Zero half: 576
+  RLT: 1092
+  BQP: 12544
+
+Explored 242 nodes (1539238 simplex iterations) in 300.03 seconds (99.22 work units)
+Thread count was 8 (of 4 available processors)
+
+Solution count 2: 305714 305719 
+
+Time limit reached
+Best objective 3.057140000000e+05, best bound 2.950900000000e+04, gap 90.3475%
+[disj, gurobi] instance1_100_3_0 : statut=FEASIBLE  objectif=305714  borne=29509  gap=90.35%  résolution=300.04s
+    variables=10300, contraintes=24950
+    machine 1 : 1[0,11] 6[11,25] 8[25,43] 13[43,58] 19[58,88] 20[88,120] 21[120,158] 24[158,183] 26[183,227] 27[227,259] 34[259,302] 36[302,360] 37[360,381] 44[381,427] 47[427,460] 50[460,524] 52[524,581] 54[581,640] 61[640,728] 62[728,806] 65[806,854] 67[854,951] 69[951,1036] 70[1036,1112] 75[1112,1196] 76[1196,1252] 79[1252,1340] 80[1340,1407] 84[1407,1445] 91[1445,1538] 95[1538,1598] 96[1598,1663] 98[1663,1743]
+    machine 2 : 2[0,12] 4[12,22] 9[22,43] 12[43,66] 14[66,79] 15[79,98] 18[98,119] 22[119,154] 25[154,173] 29[173,226] 31[226,250] 32[250,262] 41[262,329] 43[329,404] 45[404,459] 46[459,514] 49[514,541] 51[541,616] 53[616,703] 59[703,757] 60[757,790] 63[790,846] 72[846,941] 73[941,1023] 78[1023,1066] 81[1066,1100] 85[1100,1158] 87[1158,1244] 88[1244,1326] 90[1326,1382] 94[1382,1480] 99[1480,1566] 100[1566,1656]
+    machine 3 : 3[0,10] 5[10,23] 7[23,37] 10[37,58] 11[58,74] 16[74,89] 17[89,110] 23[110,126] 28[126,161] 30[161,209] 33[209,270] 35[270,320] 38[320,341] 39[341,391] 40[391,456] 42[456,501] 48[501,561] 55[561,630] 56[630,699] 57[699,729] 58[729,826] 64[826,882] 66[882,966] 68[966,1051] 71[1051,1128] 74[1128,1224] 77[1224,1324] 82[1324,1410] 83[1410,1445] 86[1445,1526] 89[1526,1581] 92[1581,1625] 93[1625,1720] 97[1720,1786]
+    valeur de la solution : 305714
+    vérification : OK
+Résultat enregistré dans resultats/disj/instance1_100_3_0.json
