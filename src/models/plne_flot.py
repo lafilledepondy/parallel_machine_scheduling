@@ -125,16 +125,14 @@ def build_model(inst: Instance, improved: bool, verbose: bool):
 
     model = create_empty_model(verbose)
 
-    # Binary variables for task arcs
     x = {}
-
     for (q, r, j) in graph.task_arcs:
         x[(q, r, j)] = model.addVar(
             vtype="B",
             name=f"x_{q}_{r}_{j}"
         )
-    z = {}
 
+    z = {} # <=> x⁰_qT mais en fct de q
     for q in graph.end_arcs:
         z[q] = model.addVar(
             lb=0,
@@ -142,15 +140,13 @@ def build_model(inst: Instance, improved: bool, verbose: bool):
             name=f"z_{q}"
         )
 
-
     objective = 0
-
     for (q, r, j) in graph.task_arcs:
         objective += inst.w[j] * r * x[(q, r, j)]
 
     model.setObjective(objective, sense=1) #!!! Gurobi uses 1 for minimization and -1 for maximization
 
-    # (9a:ctr1) 
+    # (9a:ctr4) 
     for j in range(len(inst.p)):
         task_sum = 0
         for (q, r, task) in graph.task_arcs:
@@ -158,7 +154,7 @@ def build_model(inst: Instance, improved: bool, verbose: bool):
                 task_sum += x[(q, r, task)]
         model.addConstr(task_sum == 1)
 
-    # (9a:ctr2)
+    # (9a:ctr5)
     for q in graph.nodes:
         if q != 0 and q != graph.T:
             outgoing = 0
@@ -176,7 +172,7 @@ def build_model(inst: Instance, improved: bool, verbose: bool):
                     incoming += x[(i, r, j)]
             model.addConstr(outgoing == incoming)
 
-    # (9a:ctr3)
+    # (9a:ctr6)
     source_flow = 0
     for (q, r, j) in graph.task_arcs:
         if q == 0:
@@ -185,13 +181,13 @@ def build_model(inst: Instance, improved: bool, verbose: bool):
         source_flow += z[0]
     model.addConstr(source_flow == inst.m)
 
-    # (9a:ctr4)
+    # (9a:ctr7)
     sink_flow = 0
     for q in graph.end_arcs:
         sink_flow += z[q]
     model.addConstr(sink_flow == inst.m)
 
-    # (9a:ctr5) & (9a:ctr6): Already enforced
+    # (9a:ctr8) & (9a:ctr9): Already enforced
 
     return model, graph, x, z
 

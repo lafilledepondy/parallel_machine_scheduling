@@ -1,47 +1,10 @@
 # Projet GOPP 2026 : $P||\sum_j w_jC_j$
 
-Pour la partie programmation, le projet est en **Python** (version **3.10 ou plus récente**).
+Pour la partie programmation, le projet est en **Python** (version **3.12.3 ou plus récente**).
 
 Pour la résolution des **programmes linéaires en nombres entiers (PLNE)**, les solveurs à utiliser sont [Gurobi](https://www.gurobi.com/) OU [HiGHS](https://highs.dev/). Gurobi nécessite une licence (gratuite pour les utilisateurs académiques - cliquer [ici](https://www.gurobi.com/academics)). HiGHS est libre et open-source.
 
 Pour la résolution des problèmes de **programmation par contraintes (PPC)**, le solveur à utiliser est le solveur CP-SAT du logiciel [OR-Tools](https://developers.google.com/optimization?hl=fr). OR-Tools est libre et open-source.
-
-## Quick Start
-
-### Requirements
-
-- Python 3.1+
-
-### Installation
-
-```bash
-# Clone the repository (including the report submodule)
-git clone --recurse-submodules https://github.com/lafilledepondy/parallel_machine_scheduling.git
-
-cd parallel_machine_scheduling
-
-# Create virtual environment
-python3 -m venv venv
-source venv/bin/activate # on Linux
-# venv\Scripts\activate # on Windows
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### Usage
-
-```bash
-python3 main.py
-```
-
-NOTE: run the models like:
-
-```bash
-python3 src/models/ppc_affectation_element.py     --instance data/instances/instance1_20_3_0.txt     --time-limit 300     --threads 4     --verbose
-```
-
-# TOTO
 
 ## Organisation
 
@@ -52,7 +15,6 @@ parallel_machine_scheduling/
 │ └── instances/ instances à tester
 ├── src/ modules partagés et propriétés du problème
 │ └── models/ modèles PLNE et PPC
-├── tests/ tests automatisés
 ├── lancer_tests.py lance les modèles sur les instances
 └── resultats/ résultats générés pendant les expérimentations
 ```
@@ -61,6 +23,11 @@ Lancer les commandes depuis la racine du dépôt. Les modèles et outils partag�
 `src/`; les scripts individuels doivent donc être lancés avec `PYTHONPATH=src`.
 
 ## Pour commencer
+
+```bash
+# Clone the repository 
+git clone https://github.com/lafilledepondy/parallel_machine_scheduling.git
+```
 
 ### Tutoriels
 
@@ -84,10 +51,14 @@ source myenv/bin/activate
 myenv\Scripts\activate
 ```
 
-Vérifier d'abord la version de Python avec `python --version` : il faut **Python 3.10 ou plus
+Vérifier d'abord la version de Python avec `python --version` : il faut **Python 3.12 ou plus
 récent**. Pour installer les packages, lancer dans le terminal (environnement virtuel activé) :
 
 ```bash
+pip install -r requirements.txt
+
+# ou
+
 # CP-SAT (PPC) et export Excel des résultats
 pip install ortools openpyxl
 # si vous utilisez HiGHS pour les PLNE
@@ -295,6 +266,12 @@ solution est incorrect. Si elle est plus petite :
   la solution.
 
 ## Expérimentations finales
+
+### Lancer le test sur une instance et un model
+
+```bash
+python3 src/models/ppc_affectation_element.py     --instance data/exemple_E.txt    --time-limit 300     --threads 4     --verbose
+```
 
 ### Lancer les tests sur toutes les instances
 
