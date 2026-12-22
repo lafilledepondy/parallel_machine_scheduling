@@ -1,0 +1,42 @@
+{
+  "instance": {
+    "nom": "exemple_E",
+    "fichier": "data/exemple_E.txt",
+    "n": 5,
+    "m": 2
+  },
+  "modele": "ppc_intervalles",
+  "solveur": "cpsat",
+  "parametres": {
+    "temps_limite": 300.0,
+    "threads": 8
+  },
+  "date": "2026-12-20T14:07:12",
+  "statistiques": {
+    "statut": "OPTIMAL",
+    "objectif": 111,
+    "borne": 111,
+    "gap": 0.0,
+    "temps_resolution": 0.016,
+    "variables": 20,
+    "contraintes": 22
+  },
+  "solution": {
+    "sequences": [
+      [
+        3,
+        5
+      ],
+      [
+        1,
+        2,
+        4
+      ]
+    ],
+    "objectif": 111
+  },
+  "verification": {
+    "valide": true,
+    "erreurs": []
+  }
+}
