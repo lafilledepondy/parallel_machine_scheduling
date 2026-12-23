@@ -109,7 +109,6 @@ def build_model(inst: Instance):
         )
 
     # (10b:ctr3) & (10b:ctr5) & (10b:ctr6): Already enforced
-
     model.Minimize(
         sum(
             inst.w[j] * C_j[j]

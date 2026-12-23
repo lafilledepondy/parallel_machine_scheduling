@@ -59,7 +59,6 @@ def build_model(inst: Instance):
     interval = {}
 
     for j in range(n):
-
         # Chaque tâche commence entre 0 et T - p[j].
         start[j] = model.NewIntVar(
             0, T - inst.p[j], f"start_{j}"
@@ -83,9 +82,7 @@ def build_model(inst: Instance):
     optional_intervals = {}
 
     for j in range(n):
-
         for k in range(m):
-
             # b[j,k] indique si la tâche j est affectée à k.
             b[j, k] = model.NewBoolVar(f"assign_{j}_{k}")
 
@@ -106,14 +103,12 @@ def build_model(inst: Instance):
 
     # Cntrt 11
     for j in range(n):
-
         model.AddExactlyOne(
             b[j, k] for k in range(m)
         )
 
     # Cntrt 12
     for k in range(m):
-
         model.AddNoOverlap(
             [
                 optional_intervals[j, k]
@@ -128,40 +123,36 @@ def build_model(inst: Instance):
             for j in range(n)
         )
     )
-
-    # On transmet au solveur tout ce dont il aura besoin
-    # pour reconstruire l'ordonnancement.
     return model, start, b
     #raise NotImplementedError("build_model : à compléter")
 
 
-# def solve(inst: Instance, time_limit: float, threads: int, verbose: bool) -> tuple[Solution | None, ModelStats]:
-#     """Construit et résout le modèle.
+def solve(inst: Instance, time_limit: float, threads: int, verbose: bool) -> tuple[Solution | None, ModelStats]:
+    """Construit et résout le modèle.
 
-#     inst       : instance
-#     time_limit : temps limite (s)
-#     threads    : nombre de threads
-#     verbose    : affiche le journal du solveur
+    inst       : instance
+    time_limit : temps limite (s)
+    threads    : nombre de threads
+    verbose    : affiche le journal du solveur
 
-#     Renvoie (solution, stats) :
-#     solution : Solution (séquence des tâches sur chaque machine et valeur de la solution),
-#                ou None si aucune solution n'a été trouvée
-#     stats    : ModelStats (statut, objectif, borne, temps et taille du modèle)
-#     """
-#     # TODO
-#     #  1. Appeler build_model pour construire le modèle et les variables
-#     #  2. Résoudre le modèle en appelant solve_model(model, time_limit, threads, verbose) ; récupérer le
-#     #     solveur, le statut, l'objectif et la borne
-#     #  3. Créer les statistiques (cf. les exemples dans les autres fichiers de code)
-#     #  4. Calculer la solution
-#     #       - Récupérer les valeurs des variables avec solver.value(...) et solver.boolean_value(...) ;
-#     #       - Construire les séquences : sequences[k] = tâches de la machine k, triées par date de début ;
-#     #       - Construire la solution
-#     #  5. Retourner la solution et les statistiques, par exemple : return solution, stats
-#     raise NotImplementedError("solve : à compléter")
+    Renvoie (solution, stats) :
+    solution : Solution (séquence des tâches sur chaque machine et valeur de la solution),
+               ou None si aucune solution n'a été trouvée
+    stats    : ModelStats (statut, objectif, borne, temps et taille du modèle)
+    """
+    # TODO
+    #  1. Appeler build_model pour construire le modèle et les variables
+    #  2. Résoudre le modèle en appelant solve_model(model, time_limit, threads, verbose) ; récupérer le
+    #     solveur, le statut, l'objectif et la borne
+    #  3. Créer les statistiques (cf. les exemples dans les autres fichiers de code)
+    #  4. Calculer la solution
+    #       - Récupérer les valeurs des variables avec solver.value(...) et solver.boolean_value(...) ;
+    #       - Construire les séquences : sequences[k] = tâches de la machine k, triées par date de début ;
+    #       - Construire la solution
+    #  5. Retourner la solution et les statistiques, par exemple : return solution, stats
+    # raise NotImplementedError("solve : à compléter")
 
 
-def solve(inst: Instance, time_limit: float, threads: int, verbose: bool):
     # 1. Construction du modèle
     model, start, b = build_model(inst)
 

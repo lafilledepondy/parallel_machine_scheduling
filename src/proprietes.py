@@ -62,7 +62,7 @@ def dominances(inst: Instance) -> tuple[list[list[int]], list[list[int]]]:
             if (inst.p[i] <= inst.p[j]
                     and inst.w[i] >= inst.w[j]
                     and (inst.p[i] < inst.p[j]
-                         or inst.w[i] > inst.w[j])): # look at the truth table in the report
+                         or inst.w[i] > inst.w[j])): # look at the truth table in the report Q4(b)
                 before[j].append(i)
                 after[i].append(j)    
 
